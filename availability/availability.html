@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Availability</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --bg:#F5F9F7;
+    --surface:#FFFFFF;
+    --ink:#1D2B27;
+    --ink-soft:#5C726A;
+    --deep:#1B5E4D;
+    --mid:#3E9A7B;
+    --mint-soft:#E4F3EC;
+    --amber:#DC9A47;
+    --amber-soft:#FAEDDC;
+    --coral:#D9694A;
+    --coral-soft:#FBE7E0;
+    --line:#DCEAE3;
+    --radius:16px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    color:var(--deep);
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:var(--deep);
+    color:white;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand-mark{
+    width:38px;
+    height:38px;
+    border-radius:10px;
+    background:var(--mid);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+.brand h2{
+    color:white;
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:.2px;
+}
+
+.brand span{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    color:var(--mint-soft);
+    letter-spacing:.6px;
+    text-transform:uppercase;
+    opacity:.85;
+}
+
+.header-buttons{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.dashboard-btn,.logout{
+    border:1px solid rgba(255,255,255,.35);
+    background:transparent;
+    color:white;
+    padding:10px 20px;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:14px;
+    font-family:'Inter',sans-serif;
+    transition:.25s;
+}
+
+.dashboard-btn:hover{
+    background:rgba(255,255,255,.12);
+}
+
+.logout{
+    background:white;
+    color:var(--deep);
+    border-color:white;
+}
+
+.logout:hover{
+    background:var(--mint-soft);
+}
+
+/* ================= CONTAINER ================= */
+
+.container{
+    width:92%;
+    max-width:1180px;
+    margin:40px auto 70px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:28px;
+    margin-bottom:34px;
+    align-items:stretch;
+}
+
+.hero-intro{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.eyebrow{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+    color:var(--mid);
+    margin-bottom:10px;
+}
+
+.hero-intro h1{
+    font-size:36px;
+    font-weight:600;
+    line-height:1.15;
+    margin-bottom:14px;
+}
+
+.hero-intro p{
+    color:var(--ink-soft);
+    font-size:15.5px;
+    line-height:1.6;
+    max-width:46ch;
+}
+
+/* ticket-stub next open slot */
+
+.next-slot{
+    background:var(--surface);
+    border-radius:var(--radius);
+    box-shadow:0 10px 30px rgba(27,94,77,.09);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+}
+
+.next-slot .stub-top{
+    padding:20px 24px 16px;
+    background:var(--deep);
+    color:white;
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.stub-avatar{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:var(--mint-soft);
+    flex-shrink:0;
+    object-fit:cover;
+    border:2px solid rgba(255,255,255,.5);
+}
+
+.next-slot .stub-top .label{
+    font-size:11px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:var(--mint-soft);
+    opacity:.9;
+    margin-bottom:3px;
+}
+
+.next-slot .stub-top .who{
+    font-family:'Fraunces',serif;
+    font-size:19px;
+    font-weight:600;
+}
+
+.stub-perf{
+    position:relative;
+    height:1px;
+    background:repeating-linear-gradient(to right, var(--line) 0 6px, transparent 6px 12px);
+}
+
+.stub-perf::before,.stub-perf::after{
+    content:"";
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:var(--bg);
+    border-radius:50%;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+.stub-perf::before{ left:-10px; }
+.stub-perf::after{ right:-10px; }
+
+.next-slot .stub-body{
+    padding:18px 24px 22px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.stub-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+}
+
+.stub-row .k{
+    color:var(--ink-soft);
+}
+
+.stub-row .v{
+    font-weight:600;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+}
+
+.stub-empty{
+    color:var(--ink-soft);
+    font-size:14px;
+    line-height:1.6;
+}
+
+/* stat pills */
+
+.stat-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    margin-bottom:44px;
+}
+
+.stat{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 20px;
+}
+
+.stat .num{
+    font-family:'Fraunces',serif;
+    font-size:30px;
+    font-weight:600;
+    color:var(--deep);
+}
+
+.stat .lbl{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:2px;
+}
+
+/* ================= DOCTOR ROSTER ================= */
+
+.section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.section-head h3{
+    font-size:22px;
+    font-weight:600;
+}
+
+.section-head p{
+    color:var(--ink-soft);
+    font-size:14px;
+}
+
+.roster-scroll{
+    display:flex;
+    gap:16px;
+    overflow-x:auto;
+    padding-bottom:10px;
+    margin-bottom:50px;
+}
+
+.roster-scroll::-webkit-scrollbar{
+    height:6px;
+}
+
+.roster-scroll::-webkit-scrollbar-thumb{
+    background:var(--line);
+    border-radius:10px;
+}
+
+.doctor-card{
+    flex:0 0 210px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:8px;
+}
+
+.doctor-card img{
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    object-fit:cover;
+    background:var(--mint-soft);
+    border:3px solid var(--mint-soft);
+}
+
+.doctor-card .d-name{
+    font-weight:600;
+    font-size:14.5px;
+    margin-top:2px;
+}
+
+.doctor-card .d-id{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;
+}
+
+.doctor-card .d-slots{
+    display:flex;
+    gap:8px;
+    margin-top:6px;
+}
+
+.pill{
+    font-size:11px;
+    font-weight:600;
+    padding:4px 10px;
+    border-radius:20px;
+}
+
+.pill.open{
+    background:var(--mint-soft);
+    color:var(--deep);
+}
+
+.pill.booked{
+    background:var(--amber-soft);
+    color:#8A5A20;
+}
+
+.roster-empty{
+    color:var(--ink-soft);
+    font-size:14px;
+    padding:20px 4px;
+}
+
+/* ================= ACTIONS ================= */
+
+.action-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-bottom:10px;
+}
+
+.action-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    transition:.25s;
+}
+
+.action-card:hover{
+    box-shadow:0 10px 24px rgba(27,94,77,.08);
+    transform:translateY(-2px);
+    border-color:var(--mid);
+}
+
+.action-card .icon{
+    width:42px;
+    height:42px;
+    border-radius:10px;
+    background:var(--mint-soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.action-card.danger .icon{
+    background:var(--coral-soft);
+}
+
+.action-card.highlight .icon{
+    background:var(--amber-soft);
+}
+
+.action-card .icon svg{
+    width:20px;
+    height:20px;
+    stroke:var(--deep);
+}
+
+.action-card.danger .icon svg{
+    stroke:var(--coral);
+}
+
+.action-card.highlight .icon svg{
+    stroke:#8A5A20;
+}
+
+.action-card h4{
+    font-size:17px;
+    font-weight:600;
+}
+
+.action-card p{
+    color:var(--ink-soft);
+    font-size:13.5px;
+    line-height:1.5;
+    flex:1;
+}
+
+.action-card button{
+    align-self:flex-start;
+    background:var(--deep);
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:13.5px;
+    font-family:'Inter',sans-serif;
+    transition:.25s;
+}
+
+.action-card button:hover{
+    background:var(--mid);
+}
+
+.action-card.danger button{
+    background:var(--coral);
+}
+
+.action-card.danger button:hover{
+    background:#c05639;
+}
+
+.action-card.highlight button{
+    background:var(--amber);
+}
+
+.action-card.highlight button:hover{
+    background:#c9863a;
+}
+
+/* ================= PANEL ================= */
+
+.panel{
+    display:none;
+    background:var(--surface);
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    padding:30px;
+    margin-top:30px;
+    animation:fade .35s ease;
+}
+
+.panel.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+.panel-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:22px;
+}
+
+.panel-head h3{
+    font-size:20px;
+}
+
+.close-panel{
+    background:var(--mint-soft);
+    border:none;
+    color:var(--deep);
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:15px;
+    line-height:1;
+}
+
+.close-panel:hover{
+    background:var(--line);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:7px;
+    font-weight:600;
+    font-size:13px;
+    color:var(--ink-soft);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="datetime-local"]{
+    width:100%;
+    padding:11px 13px;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    font-size:14.5px;
+    font-family:'Inter',sans-serif;
+    transition:.2s;
+    background:var(--bg);
+}
+
+.form-group input:focus{
+    outline:none;
+    border-color:var(--mid);
+    background:white;
+}
+
+.checkbox-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:11px 2px;
+}
+
+.checkbox-row input{
+    width:18px;
+    height:18px;
+    accent-color:var(--deep);
+}
+
+.submit-btn{
+    padding:12px 24px;
+    background:var(--deep);
+    color:white;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:14.5px;
+}
+
+.submit-btn:hover{
+    background:var(--mid);
+}
+
+.submit-btn.danger{
+    background:var(--coral);
+}
+
+.submit-btn.danger:hover{
+    background:#c05639;
+}
+
+.submit-btn.highlight{
+    background:var(--amber);
+}
+
+.submit-btn.highlight:hover{
+    background:#c9863a;
+}
+
+.response{
+    margin-top:20px;
+    background:var(--mint-soft);
+    border-left:4px solid var(--mid);
+    padding:16px 18px;
+    border-radius:10px;
+    display:none;
+    overflow:auto;
+}
+
+.response h3{
+    font-size:15px;
+    margin-bottom:8px;
+}
+
+pre{
+    white-space:pre-wrap;
+    word-break:break-word;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:4px;
+}
+
+table th{
+    background:var(--deep);
+    color:white;
+    padding:12px;
+    font-size:13px;
+    text-align:left;
+}
+
+table td{
+    padding:10px 12px;
+    border:1px solid var(--line);
+    font-size:13.5px;
+}
+
+table tr:nth-child(even){
+    background:var(--mint-soft);
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+
+.hero{
+    grid-template-columns:1fr;
+}
+
+.stat-row{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.action-grid{
+    grid-template-columns:1fr;
+}
+
+.form-grid{
+    grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:600px){
+
+header{
+    flex-direction:column;
+    gap:12px;
+    padding:18px;
+}
+
+.hero-intro h1{
+    font-size:27px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="brand">
+    <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+    </div>
+    <div>
+        <h2>Doctor Availability</h2>
+        <span>Slot scheduling</span>
+    </div>
+</div>
+
+<div class="header-buttons">
+    <button class="dashboard-btn" onclick="goDashboard()">← Dashboard</button>
+    <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+</header>
+
+<div class="container">
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-intro">
+            <div class="eyebrow">Today · <span id="todayDate"></span></div>
+            <h1>Open slots, at a glance.</h1>
+            <p>See who's free, open new availability windows, or book a slot the moment a patient needs one.</p>
+        </div>
+
+        <div class="next-slot">
+            <div class="stub-top">
+                <img class="stub-avatar" id="nextAvatar" src="" alt="">
+                <div>
+                    <div class="label">Next open slot</div>
+                    <div class="who" id="nextWho">Loading…</div>
+                </div>
+            </div>
+            <div class="stub-perf"></div>
+            <div class="stub-body" id="nextBody">
+                <div class="stub-empty">Fetching the nearest open slot…</div>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="stat-row">
+        <div class="stat"><div class="num" id="statTotal">—</div><div class="lbl">Total slots</div></div>
+        <div class="stat"><div class="num" id="statOpen">—</div><div class="lbl">Open now</div></div>
+        <div class="stat"><div class="num" id="statBooked">—</div><div class="lbl">Booked</div></div>
+        <div class="stat"><div class="num" id="statDoctors">—</div><div class="lbl">Doctors on roster</div></div>
+    </div>
+
+    <!-- ================= DOCTOR ROSTER ================= -->
+
+    <div class="section-head">
+        <h3>Doctor roster</h3>
+        <p>Open vs booked slots per doctor</p>
+    </div>
+
+    <div class="roster-scroll" id="rosterScroll">
+        <div class="roster-empty">Loading doctors…</div>
+    </div>
+
+    <!-- ================= ACTIONS ================= -->
+
+    <div class="section-head">
+        <h3>Manage availability</h3>
+        <p>Pick one action to get started</p>
+    </div>
+
+    <div class="action-grid">
+
+        <div class="action-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+            <h4>Add availability</h4>
+            <p>Open a new time window for a doctor to accept bookings.</p>
+            <button onclick="openPanel('addPanel')">Add availability</button>
+        </div>
+
+        <div class="action-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+            <h4>View all</h4>
+            <p>Load every availability slot currently on record.</p>
+            <button onclick="openPanel('allPanel')">Get all</button>
+        </div>
+
+        <div class="action-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+            <h4>Find by ID</h4>
+            <p>Jump straight to one slot using its record ID.</p>
+            <button onclick="openPanel('idPanel')">Get by ID</button>
+        </div>
+
+        <div class="action-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div>
+            <h4>Update slot</h4>
+            <p>Replace the full details of an existing slot.</p>
+            <button onclick="openPanel('updatePanel')">Update</button>
+        </div>
+
+        <div class="action-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h4>Patch booked status</h4>
+            <p>Quickly flip whether a slot is booked or open.</p>
+            <button onclick="openPanel('patchPanel')">Patch status</button>
+        </div>
+
+        <div class="action-card highlight">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></div>
+            <h4>Book slot</h4>
+            <p>Reserve an open slot for a patient in one click.</p>
+            <button onclick="openPanel('bookPanel')">Book slot</button>
+        </div>
+
+        <div class="action-card danger">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0l-1 14a2 2 0 01-2 2H7a2 2 0 01-2-2L4 6"/></svg></div>
+            <h4>Delete slot</h4>
+            <p>Permanently remove an availability window.</p>
+            <button onclick="openPanel('deletePanel')">Delete</button>
+        </div>
+
+    </div>
+
+    <!-- ================= PANELS ================= -->
+
+    <div class="panel" id="addPanel">
+        <div class="panel-head"><h3>Add availability</h3><button class="close-panel" onclick="closePanel('addPanel')">✕</button></div>
+        <div class="form-grid">
+            <div class="form-group"><label>Doctor ID</label><input type="number" id="doctorId"></div>
+            <div class="form-group"><label>Start time</label><input type="datetime-local" id="startTime"></div>
+            <div class="form-group"><label>End time</label><input type="datetime-local" id="endTime"></div>
+        </div>
+        <div class="checkbox-row"><input type="checkbox" id="booked"><label for="booked">Already booked</label></div>
+        <button class="submit-btn" onclick="addAvailability()">Save</button>
+        <div class="response" id="addResponse"></div>
+    </div>
+
+    <div class="panel" id="allPanel">
+        <div class="panel-head"><h3>All availability</h3><button class="close-panel" onclick="closePanel('allPanel')">✕</button></div>
+        <button class="submit-btn" onclick="getAvailability()">Load data</button>
+        <div class="response" id="allResponse"></div>
+    </div>
+
+    <div class="panel" id="idPanel">
+        <div class="panel-head"><h3>Get availability by ID</h3><button class="close-panel" onclick="closePanel('idPanel')">✕</button></div>
+        <div class="form-group" style="margin-bottom:16px;"><label>ID</label><input type="number" id="searchId"></div>
+        <button class="submit-btn" onclick="getAvailabilityById()">Search</button>
+        <div class="response" id="idResponse"></div>
+    </div>
+
+    <div class="panel" id="updatePanel">
+        <div class="panel-head"><h3>Update availability</h3><button class="close-panel" onclick="closePanel('updatePanel')">✕</button></div>
+        <div class="form-grid">
+            <div class="form-group"><label>ID</label><input type="number" id="updateId"></div>
+            <div class="form-group"><label>Doctor ID</label><input type="number" id="updateDoctorId"></div>
+            <div class="form-group"><label>Start time</label><input type="datetime-local" id="updateStartTime"></div>
+            <div class="form-group"><label>End time</label><input type="datetime-local" id="updateEndTime"></div>
+        </div>
+        <div class="checkbox-row"><input type="checkbox" id="updateBooked"><label for="updateBooked">Booked</label></div>
+        <button class="submit-btn" onclick="updateAvailability()">Update</button>
+        <div class="response" id="updateResponse"></div>
+    </div>
+
+    <div class="panel" id="patchPanel">
+        <div class="panel-head"><h3>Patch availability</h3><button class="close-panel" onclick="closePanel('patchPanel')">✕</button></div>
+        <div class="form-group" style="margin-bottom:6px;"><label>ID</label><input type="number" id="patchId"></div>
+        <div class="checkbox-row"><input type="checkbox" id="patchBooked"><label for="patchBooked">Booked</label></div>
+        <button class="submit-btn" onclick="patchAvailability()">Patch</button>
+        <div class="response" id="patchResponse"></div>
+    </div>
+
+    <div class="panel" id="bookPanel">
+        <div class="panel-head"><h3>Book slot</h3><button class="close-panel" onclick="closePanel('bookPanel')">✕</button></div>
+        <div class="form-group" style="margin-bottom:16px;"><label>Availability ID</label><input type="number" id="bookId"></div>
+        <button class="submit-btn highlight" onclick="bookSlot()">Book slot</button>
+        <div class="response" id="bookResponse"></div>
+    </div>
+
+    <div class="panel" id="deletePanel">
+        <div class="panel-head"><h3>Delete availability</h3><button class="close-panel" onclick="closePanel('deletePanel')">✕</button></div>
+        <div class="form-group" style="margin-bottom:16px;"><label>ID</label><input type="number" id="deleteId"></div>
+        <button class="submit-btn danger" onclick="deleteAvailability()">Delete</button>
+        <div class="response" id="deleteResponse"></div>
+    </div>
+
+</div>
+
+<script>
+
+const API="https://fullstackcarelinkbackend.onrender.com";
+const token=localStorage.getItem("jwt_token");
+
+if(token==null){
+    alert("Please Login First");
+    window.location.href="../login.html";
+}
+
+document.getElementById("todayDate").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+
+function logout(){
+    localStorage.removeItem("jwt_token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("role");
+    window.location.href="../login.html";
+}
+
+function goDashboard(){
+    window.location.href="../dashboard/dashboard.html";
+}
+
+function openPanel(id){
+
+    document.querySelectorAll(".panel").forEach(panel=>{
+        panel.classList.remove("active");
+    });
+
+    const target=document.getElementById(id);
+    target.classList.add("active");
+    target.scrollIntoView({behavior:"smooth",block:"start"});
+
+}
+
+function closePanel(id){
+    document.getElementById(id).classList.remove("active");
+}
+
+function showResponse(id,msg){
+
+    const box=document.getElementById(id);
+    box.style.display="block";
+    box.innerHTML=msg;
+
+}
+
+/* doctor avatar image, seeded per doctor id so it's always the same picture */
+
+function doctorAvatar(doctorId){
+    return "https://api.dicebear.com/7.x/personas/svg?seed=doctor-"+doctorId+"&backgroundColor=e4f3ec,fbeedd,d6ece0";
+}
+
+/* =======================
+   OVERVIEW / ROSTER DATA
+======================= */
+
+async function loadOverview(){
+
+    try{
+
+        const response=await fetch(API+"/ava/getava",{
+            headers:{ "Authorization":"Bearer "+token }
+        });
+
+        const data=await response.json();
+
+        if(!Array.isArray(data)){
+            document.getElementById("nextWho").textContent="No data";
+            document.getElementById("nextBody").innerHTML="<div class='stub-empty'>Couldn't load availability.</div>";
+            document.getElementById("rosterScroll").innerHTML="<div class='roster-empty'>Couldn't load doctors.</div>";
+            return;
+        }
+
+        const now=new Date();
+
+        let openCount=0, bookedCount=0;
+        let next=null;
+
+        const byDoctor={};
+
+        data.forEach(a=>{
+
+            if(a.booked) bookedCount++; else openCount++;
+
+            if(!byDoctor[a.doctorId]){
+                byDoctor[a.doctorId]={ open:0, booked:0, nextOpen:null };
+            }
+
+            if(a.booked){
+                byDoctor[a.doctorId].booked++;
+            }else{
+                byDoctor[a.doctorId].open++;
+            }
+
+            const start=new Date(a.starTime);
+
+            if(!a.booked && !isNaN(start)){
+
+                if(byDoctor[a.doctorId].nextOpen===null || start<new Date(byDoctor[a.doctorId].nextOpen)){
+                    byDoctor[a.doctorId].nextOpen=a.starTime;
+                }
+
+                if(start>=now && (next===null || start<new Date(next.starTime))){
+                    next=a;
+                }
+
+            }
+
+        });
+
+        document.getElementById("statTotal").textContent=data.length;
+        document.getElementById("statOpen").textContent=openCount;
+        document.getElementById("statBooked").textContent=bookedCount;
+        document.getElementById("statDoctors").textContent=Object.keys(byDoctor).length;
+
+        /* next open slot ticket */
+
+        if(next){
+
+            document.getElementById("nextAvatar").src=doctorAvatar(next.doctorId);
+            document.getElementById("nextWho").textContent="Dr. #"+next.doctorId;
+
+            const s=new Date(next.starTime);
+            const e=new Date(next.endtime);
+
+            const sStr=isNaN(s)?next.starTime:s.toLocaleString(undefined,{weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+            const eStr=isNaN(e)?next.endtime:e.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"});
+
+            document.getElementById("nextBody").innerHTML=
+                "<div class='stub-row'><span class='k'>Doctor ID</span><span class='v'>"+next.doctorId+"</span></div>"+
+                "<div class='stub-row'><span class='k'>Starts</span><span class='v'>"+sStr+"</span></div>"+
+                "<div class='stub-row'><span class='k'>Ends</span><span class='v'>"+eStr+"</span></div>"+
+                "<div class='stub-row'><span class='k'>Slot ID</span><span class='v'>#"+next.id+"</span></div>";
+
+        }else{
+
+            document.getElementById("nextAvatar").src=doctorAvatar("none");
+            document.getElementById("nextWho").textContent="No open slots";
+            document.getElementById("nextBody").innerHTML="<div class='stub-empty'>Every slot on record is booked or in the past. Add a new one to see it here.</div>";
+
+        }
+
+        /* doctor roster strip */
+
+        const ids=Object.keys(byDoctor);
+
+        if(ids.length===0){
+
+            document.getElementById("rosterScroll").innerHTML="<div class='roster-empty'>No doctors on the roster yet. Add an availability slot to get started.</div>";
+
+        }else{
+
+            let html="";
+
+            ids.forEach(id=>{
+
+                const d=byDoctor[id];
+
+                html+="<div class='doctor-card'>"+
+                    "<img src='"+doctorAvatar(id)+"' alt='Doctor "+id+"'>"+
+                    "<div class='d-name'>Dr. #"+id+"</div>"+
+                    "<div class='d-id'>ID "+id+"</div>"+
+                    "<div class='d-slots'>"+
+                        "<span class='pill open'>"+d.open+" open</span>"+
+                        "<span class='pill booked'>"+d.booked+" booked</span>"+
+                    "</div>"+
+                "</div>";
+
+            });
+
+            document.getElementById("rosterScroll").innerHTML=html;
+
+        }
+
+    }catch(e){
+
+        document.getElementById("nextWho").textContent="Unavailable";
+        document.getElementById("nextBody").innerHTML="<div class='stub-empty'>Couldn't reach the server.</div>";
+        document.getElementById("rosterScroll").innerHTML="<div class='roster-empty'>Couldn't reach the server.</div>";
+
+    }
+
+}
+
+loadOverview();
+
+/* =========================
+      ADD AVAILABILITY
+========================= */
+
+async function addAvailability(){
+
+    const body={
+        doctorId:parseInt(document.getElementById("doctorId").value),
+        starTime:document.getElementById("startTime").value,
+        endtime:document.getElementById("endTime").value,
+        booked:document.getElementById("booked").checked
+    };
+
+    try{
+
+        const response=await fetch(API+"/ava/postava",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json",
+                "Authorization":"Bearer "+token
+            },
+            body:JSON.stringify(body)
+        });
+
+        const data=await response.json();
+
+        showResponse("addResponse","<pre>"+JSON.stringify(data,null,2)+"</pre>");
+        loadOverview();
+
+    }catch(e){
+
+        showResponse("addResponse","Server Error");
+
+    }
+
+}
+
+/* =========================
+      GET ALL
+========================= */
+
+async function getAvailability(){
+
+    try{
+
+        const response=await fetch(API+"/ava/getava",{
+            headers:{ "Authorization":"Bearer "+token }
+        });
+
+        const data=await response.json();
+
+        let html="<table><tr><th>ID</th><th>Doctor ID</th><th>Start Time</th><th>End Time</th><th>Booked</th></tr>";
+
+        data.forEach(a=>{
+            html+="<tr>"+
+                "<td>"+a.id+"</td>"+
+                "<td>"+a.doctorId+"</td>"+
+                "<td>"+a.starTime+"</td>"+
+                "<td>"+a.endtime+"</td>"+
+                "<td>"+a.booked+"</td>"+
+            "</tr>";
+        });
+
+        html+="</table>";
+
+        showResponse("allResponse",html);
+
+    }catch(e){
+
+        showResponse("allResponse","Server Error");
+
+    }
+
+}
+
+/* =========================
+      GET BY ID
+========================= */
+
+async function getAvailabilityById(){
+
+    const id=document.getElementById("searchId").value;
+
+    try{
+
+        const response=await fetch(API+"/ava/getava/"+id,{
+            headers:{ "Authorization":"Bearer "+token }
+        });
+
+        const data=await response.json();
+
+        showResponse("idResponse","<pre>"+JSON.stringify(data,null,2)+"</pre>");
+
+    }catch(e){
+
+        showResponse("idResponse","No Data Found");
+
+    }
+
+}
+
+/* =========================
+      UPDATE AVAILABILITY
+========================= */
+
+async function updateAvailability(){
+
+    const id=document.getElementById("updateId").value;
+
+    const body={
+        doctorId:parseInt(document.getElementById("updateDoctorId").value),
+        starTime:document.getElementById("updateStartTime").value,
+        endtime:document.getElementById("updateEndTime").value,
+        booked:document.getElementById("updateBooked").checked
+    };
+
+    try{
+
+        const response=await fetch(API+"/ava/update/"+id,{
+            method:"PUT",
+            headers:{
+                "Content-Type":"application/json",
+                "Authorization":"Bearer "+token
+            },
+            body:JSON.stringify(body)
+        });
+
+        if(!response.ok){
+            const text=await response.text();
+            showResponse("updateResponse",text);
+            return;
+        }
+
+        const data=await response.json();
+
+        showResponse("updateResponse","<h3>Updated Successfully</h3><pre>"+JSON.stringify(data,null,2)+"</pre>");
+        loadOverview();
+
+    }catch(e){
+
+        showResponse("updateResponse",e.message);
+
+    }
+
+}
+
+/* =========================
+      PATCH
+========================= */
+
+async function patchAvailability(){
+
+    const id=document.getElementById("patchId").value;
+
+    const body={
+        booked:document.getElementById("patchBooked").checked
+    };
+
+    try{
+
+        const response=await fetch(API+"/ava/patch/"+id,{
+            method:"PATCH",
+            headers:{
+                "Content-Type":"application/json",
+                "Authorization":"Bearer "+token
+            },
+            body:JSON.stringify(body)
+        });
+
+        if(!response.ok){
+            const text=await response.text();
+            showResponse("patchResponse",text);
+            return;
+        }
+
+        const data=await response.json();
+
+        showResponse("patchResponse","<pre>"+JSON.stringify(data,null,2)+"</pre>");
+        loadOverview();
+
+    }catch(e){
+
+        showResponse("patchResponse",e.message);
+
+    }
+
+}
+
+/* =========================
+      BOOK SLOT
+========================= */
+
+async function bookSlot(){
+
+    const id=document.getElementById("bookId").value;
+
+    try{
+
+        const response=await fetch(API+"/ava/bookslot/"+id,{
+            method:"PATCH",
+            headers:{ "Authorization":"Bearer "+token }
+        });
+
+        if(!response.ok){
+            const text=await response.text();
+            showResponse("bookResponse",text);
+            return;
+        }
+
+        const data=await response.json();
+
+        showResponse("bookResponse","<h3>Slot Booked Successfully</h3><pre>"+JSON.stringify(data,null,2)+"</pre>");
+        loadOverview();
+
+    }catch(e){
+
+        showResponse("bookResponse",e.message);
+
+    }
+
+}
+
+/* =========================
+      DELETE
+========================= */
+
+async function deleteAvailability(){
+
+    const id=document.getElementById("deleteId").value;
+
+    if(!confirm("Delete Availability ID : "+id+" ?")){
+        return;
+    }
+
+    try{
+
+        const response=await fetch(API+"/ava/delete/"+id,{
+            method:"DELETE",
+            headers:{ "Authorization":"Bearer "+token }
+        });
+
+        if(!response.ok){
+            const text=await response.text();
+            showResponse("deleteResponse",text);
+            return;
+        }
+
+        const data=await response.json();
+
+        showResponse("deleteResponse","<h3>Deleted Successfully</h3><pre>"+JSON.stringify(data,null,2)+"</pre>");
+        loadOverview();
+
+    }catch(e){
+
+        showResponse("deleteResponse",e.message);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

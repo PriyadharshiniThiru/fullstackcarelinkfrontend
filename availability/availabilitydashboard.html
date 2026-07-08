@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareLink | Availability Dashboard</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --ink:#132A26;
+  --paper:#F5F8F6;
+  --paper-dim:#E9F0EA;
+  --pine:#1F5C4E;
+  --pine-dark:#123B31;
+  --gold:#D9A441;
+  --coral:#E2665A;
+  --sky:#3D74B6;
+  --leaf:#3E8E5A;
+  --off:#C7D2CC;
+  --line: rgba(19,42,38,.12);
+  --shadow: 0 10px 26px rgba(18,45,38,.10);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  font-family:"Inter",sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+}
+
+h1,h2{ font-family:"Fraunces",serif; font-weight:600; }
+
+/* ---------- HEADER ---------- */
+
+header{
+  background:var(--pine-dark);
+  color:white;
+  padding:16px 36px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:60;
+  box-shadow:0 4px 16px rgba(0,0,0,.2);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo i{ color:var(--coral); font-size:20px; }
+
+.logo-text h2{ font-size:18px; line-height:1.1; }
+.logo-text span{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:10.5px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.55);
+}
+
+.right-buttons{ display:flex; align-items:center; gap:12px; }
+
+.today-tag{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:12px;
+  color:rgba(255,255,255,.7);
+  border:1px solid rgba(255,255,255,.2);
+  padding:8px 14px;
+  border-radius:8px;
+  display:none;
+}
+
+header button{
+  padding:9px 18px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:13.5px;
+  transition:.2s;
+}
+
+.back-btn{
+  background:transparent;
+  color:white;
+  border:1px solid rgba(255,255,255,.3);
+}
+
+.back-btn:hover{ background:rgba(255,255,255,.1); }
+
+.logout{ background:var(--coral); color:white; }
+.logout:hover{ background:#c8544d; }
+
+/* ---------- SUBHEADER / BREADCRUMB BAR ---------- */
+
+.subbar{
+  background:white;
+  border-bottom:1px solid var(--line);
+  padding:16px 36px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.crumb{ font-size:13px; color:#5c716b; }
+.crumb strong{ color:var(--pine-dark); }
+
+.primary-btn{
+  background:var(--pine);
+  color:white;
+  border:none;
+  padding:11px 22px;
+  border-radius:8px;
+  font-weight:700;
+  font-size:13.5px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  transition:.2s;
+}
+
+.primary-btn:hover{ background:var(--pine-dark); }
+
+/* ---------- MAIN ---------- */
+
+main{
+  max-width:1280px;
+  margin:0 auto;
+  padding:28px 36px 60px;
+}
+
+/* KPI strip */
+
+.kpi-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-bottom:28px;
+}
+
+.kpi{
+  background:white;
+  border-radius:10px;
+  padding:18px 20px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  border-left:4px solid var(--pine);
+  box-shadow:var(--shadow);
+}
+
+.kpi:nth-child(2){ border-left-color:var(--gold); }
+.kpi:nth-child(3){ border-left-color:var(--coral); }
+.kpi:nth-child(4){ border-left-color:var(--sky); }
+
+.kpi i{ font-size:22px; color:var(--pine); width:30px; }
+.kpi:nth-child(2) i{ color:var(--gold); }
+.kpi:nth-child(3) i{ color:var(--coral); }
+.kpi:nth-child(4) i{ color:var(--sky); }
+
+.kpi .num{ font-family:"IBM Plex Mono",monospace; font-size:22px; font-weight:600; line-height:1; }
+.kpi .lbl{ font-size:12px; color:#5c716b; margin-top:4px; }
+
+/* Layout grid */
+
+.layout{
+  display:grid;
+  grid-template-columns:1.6fr 1fr;
+  gap:20px;
+  align-items:start;
+}
+
+.panel{
+  background:white;
+  border-radius:14px;
+  padding:24px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--line);
+}
+
+.panel-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.panel-title h2{ font-size:18px; color:var(--pine-dark); }
+.panel-title p{ font-size:12.5px; color:#5c716b; margin-top:2px; }
+
+/* Weekly grid */
+
+.grid-wrap{ overflow-x:auto; }
+
+.week-grid{
+  display:grid;
+  grid-template-columns:60px repeat(7,1fr);
+  gap:5px;
+  min-width:560px;
+}
+
+.week-grid .head-cell{
+  text-align:center;
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--pine-dark);
+  padding:6px 0;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+}
+
+.week-grid .time-cell{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:11px;
+  color:#5c716b;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding-right:6px;
+}
+
+.slot{
+  height:26px;
+  border-radius:6px;
+  cursor:default;
+}
+
+.slot.A{ background:#DCEFE2; }
+.slot.B{ background:#F8DAD6; }
+.slot.O{ background:var(--paper-dim); }
+
+.legend{
+  display:flex;
+  gap:18px;
+  margin-top:16px;
+  flex-wrap:wrap;
+}
+
+.legend-item{ display:flex; align-items:center; gap:8px; font-size:12.5px; color:#3c534d; }
+.legend-dot{ width:12px; height:12px; border-radius:4px; }
+.legend-dot.A{ background:#DCEFE2; border:1px solid var(--leaf); }
+.legend-dot.B{ background:#F8DAD6; border:1px solid var(--coral); }
+.legend-dot.O{ background:var(--paper-dim); border:1px solid var(--off); }
+
+/* Doctor utilization */
+
+.doc-util{ margin-bottom:18px; }
+.doc-util:last-child{ margin-bottom:0; }
+
+.doc-util-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+
+.doc-util-name{ display:flex; align-items:center; gap:10px; }
+
+.doc-avatar{
+  width:32px; height:32px;
+  border-radius:50%;
+  background:var(--pine);
+  color:white;
+  display:flex; align-items:center; justify-content:center;
+  font-family:"Fraunces",serif;
+  font-weight:600;
+  font-size:12.5px;
+  flex-shrink:0;
+}
+
+.doc-util-name .name{ font-size:13.5px; font-weight:600; }
+.doc-util-name .dept{ font-size:11px; color:#5c716b; }
+
+.doc-util-pct{ font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--pine-dark); }
+
+.bar-track{
+  height:7px;
+  background:var(--paper-dim);
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.bar-fill{ height:100%; background:var(--pine); border-radius:10px; }
+
+/* Availability operations list */
+
+.ops-list{ margin-top:20px; }
+
+.ops-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border-radius:10px;
+  background:var(--paper);
+  margin-bottom:8px;
+  font-size:13px;
+  color:var(--ink);
+}
+
+.ops-item:last-child{ margin-bottom:0; }
+.ops-item i{ color:var(--pine); width:18px; }
+
+/* Benefit pills */
+
+.pill-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:26px;
+}
+
+.pill{
+  background:white;
+  border:1px solid var(--line);
+  padding:9px 16px;
+  border-radius:30px;
+  font-size:12.5px;
+  color:var(--pine-dark);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:var(--shadow);
+}
+
+.pill i{ color:var(--gold); font-size:12px; }
+
+/* Bottom CTA bar */
+
+.cta-bar{
+  background:var(--pine-dark);
+  padding:30px 36px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px;
+}
+
+.cta-bar-inner{
+  max-width:1280px;
+  margin:0 auto;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px;
+}
+
+.cta-bar h3{ color:white; font-family:"Fraunces",serif; font-size:19px; }
+.cta-bar p{ color:rgba(255,255,255,.7); font-size:13px; margin-top:4px; }
+
+.cta-bar button{
+  background:var(--gold);
+  color:var(--pine-dark);
+  border:none;
+  padding:12px 24px;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+  font-size:13.5px;
+  transition:.2s;
+}
+
+.cta-bar button:hover{ background:white; }
+
+footer{
+  text-align:center;
+  color:#5c716b;
+  padding:22px;
+  font-size:12.5px;
+  background:var(--paper);
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(min-width:820px){
+  .today-tag{ display:block; }
+}
+
+@media(max-width:980px){
+  .layout{ grid-template-columns:1fr; }
+  .kpi-row{ grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:600px){
+  header, .subbar, main{ padding-left:18px; padding-right:18px; }
+  .kpi-row{ grid-template-columns:1fr 1fr; gap:10px; }
+  .cta-bar{ padding:26px 18px; text-align:center; justify-content:center; }
+  .cta-bar-inner{ justify-content:center; text-align:center; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <i class="fa-solid fa-calendar-days"></i>
+    <div class="logo-text">
+      <h2>CareLink</h2>
+      <span>Availability</span>
+    </div>
+  </div>
+
+  <div class="right-buttons">
+    <span class="today-tag" id="todayTag"></span>
+    <button class="back-btn" onclick="window.location.href='../dashboard/dashboard.html'">
+      <i class="fa fa-arrow-left"></i> Dashboard
+    </button>
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<div class="subbar">
+  <div class="crumb">Dashboard / <strong>Doctor Availability</strong></div>
+  <button class="primary-btn" onclick="openCRUD()">
+    <i class="fa-solid fa-sliders"></i> Manage Availability
+  </button>
+</div>
+
+<main>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <i class="fa-solid fa-user-doctor"></i>
+      <div>
+        <div class="num">50+</div>
+        <div class="lbl">Doctors</div>
+      </div>
+    </div>
+    <div class="kpi">
+      <i class="fa-solid fa-clock"></i>
+      <div>
+        <div class="num">320</div>
+        <div class="lbl">Available Slots</div>
+      </div>
+    </div>
+    <div class="kpi">
+      <i class="fa-solid fa-calendar-check"></i>
+      <div>
+        <div class="num">210</div>
+        <div class="lbl">Booked Slots</div>
+      </div>
+    </div>
+    <div class="kpi">
+      <i class="fa-solid fa-hospital"></i>
+      <div>
+        <div class="num">8</div>
+        <div class="lbl">Departments</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <div class="panel">
+      <div class="panel-title">
+        <div>
+          <h2>This Week's Slot Grid</h2>
+          <p>Hourly availability across every department, Monday through Sunday.</p>
+        </div>
+      </div>
+
+      <div class="grid-wrap">
+        <div class="week-grid" id="weekGrid"></div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot A"></span> Available</div>
+        <div class="legend-item"><span class="legend-dot B"></span> Booked</div>
+        <div class="legend-item"><span class="legend-dot O"></span> Off duty</div>
+      </div>
+
+      <div class="pill-row">
+        <div class="pill"><i class="fa-solid fa-bolt"></i> Real-time slot availability</div>
+        <div class="pill"><i class="fa-solid fa-ban"></i> No double booking</div>
+        <div class="pill"><i class="fa-solid fa-wand-magic-sparkles"></i> Easy schedule management</div>
+        <div class="pill"><i class="fa-solid fa-gauge-high"></i> Fast appointment booking</div>
+        <div class="pill"><i class="fa-solid fa-link"></i> Synced with Appointments</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <div>
+          <h2>Doctor Utilization</h2>
+          <p>Share of today's slots already booked.</p>
+        </div>
+      </div>
+
+      <div class="doc-util">
+        <div class="doc-util-top">
+          <div class="doc-util-name">
+            <div class="doc-avatar">PN</div>
+            <div>
+              <div class="name">Dr. Priya Nair</div>
+              <div class="dept">General Medicine</div>
+            </div>
+          </div>
+          <div class="doc-util-pct">82%</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+      </div>
+
+      <div class="doc-util">
+        <div class="doc-util-top">
+          <div class="doc-util-name">
+            <div class="doc-avatar">RM</div>
+            <div>
+              <div class="name">Dr. Ravi Menon</div>
+              <div class="dept">Internal Medicine</div>
+            </div>
+          </div>
+          <div class="doc-util-pct">64%</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:64%"></div></div>
+      </div>
+
+      <div class="doc-util">
+        <div class="doc-util-top">
+          <div class="doc-util-name">
+            <div class="doc-avatar">SD</div>
+            <div>
+              <div class="name">Dr. Sara D'Souza</div>
+              <div class="dept">Pediatrics</div>
+            </div>
+          </div>
+          <div class="doc-util-pct">45%</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:45%"></div></div>
+      </div>
+
+      <div class="doc-util">
+        <div class="doc-util-top">
+          <div class="doc-util-name">
+            <div class="doc-avatar">AK</div>
+            <div>
+              <div class="name">Dr. Arjun Kulkarni</div>
+              <div class="dept">Diagnostics</div>
+            </div>
+          </div>
+          <div class="doc-util-pct">28%</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:28%"></div></div>
+      </div>
+
+      <div class="ops-list">
+        <div class="ops-item"><i class="fa-solid fa-plus"></i> Add new doctor schedules</div>
+        <div class="ops-item"><i class="fa-solid fa-pen"></i> Update available timings</div>
+        <div class="ops-item"><i class="fa-solid fa-toggle-on"></i> Modify booked status</div>
+        <div class="ops-item"><i class="fa-solid fa-trash"></i> Delete expired schedules</div>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<div class="cta-bar">
+  <div class="cta-bar-inner">
+    <div>
+      <h3>Ready to update the schedule?</h3>
+      <p>Add, adjust, or retire consultation slots in the full Availability module.</p>
+    </div>
+    <button onclick="openCRUD()"><i class="fa-solid fa-arrow-right"></i> Open Availability Module</button>
+  </div>
+</div>
+
+<footer>
+  © 2026 CareLink Healthcare Management System
+</footer>
+
+<script>
+
+const token = localStorage.getItem("jwt_token");
+
+if(!token){
+    alert("Please Login");
+    window.location.href="../login.html";
+}
+
+function logout(){
+    localStorage.clear();
+    window.location.href="../login.html";
+}
+
+function openCRUD(){
+    window.location.href="../availability/availability.html";
+}
+
+/* Today tag, e.g. TUE · 09 JUL */
+(function setToday(){
+  const el = document.getElementById("todayTag");
+  if(!el) return;
+  const d = new Date();
+  const opts = { weekday:'short', day:'2-digit', month:'short' };
+  el.textContent = d.toLocaleDateString('en-US', opts).toUpperCase();
+})();
+
+/* Build the weekly slot grid */
+(function buildGrid(){
+
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const times = ['9 AM','10 AM','11 AM','12 PM','1 PM','2 PM','3 PM','4 PM','5 PM'];
+
+  const pattern = {
+    Mon:['A','A','B','B','A','B','A','A','O'],
+    Tue:['A','B','B','A','A','B','B','A','O'],
+    Wed:['B','B','A','A','B','A','A','B','O'],
+    Thu:['A','A','B','B','A','B','A','A','O'],
+    Fri:['B','A','A','B','B','A','B','A','O'],
+    Sat:['A','A','O','O','A','A','O','O','O'],
+    Sun:['O','O','O','O','O','O','O','O','O']
+  };
+
+  const statusName = { A:'Available', B:'Booked', O:'Off duty' };
+
+  const grid = document.getElementById('weekGrid');
+  let html = '<div class="head-cell"></div>';
+
+  days.forEach(day=>{
+    html += '<div class="head-cell">'+day+'</div>';
+  });
+
+  times.forEach((time, rowIndex)=>{
+    html += '<div class="time-cell">'+time+'</div>';
+    days.forEach(day=>{
+      const status = pattern[day][rowIndex];
+      html += '<div class="slot '+status+'" title="'+day+' '+time+' · '+statusName[status]+'"></div>';
+    });
+  });
+
+  grid.innerHTML = html;
+
+})();
+
+</script>
+
+</body>
+</html>

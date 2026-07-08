@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prescription Dashboard</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+
+body{
+
+    background:
+    linear-gradient(rgba(245,248,252,.94),rgba(245,248,252,.94)),
+    url("https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1800&q=80");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    color:#2c3e50;
+    min-height:100vh;
+
+}
+
+/*================ HEADER ================*/
+
+header{
+
+    background:linear-gradient(135deg,#198754,#20c997);
+    color:white;
+
+    padding:18px 40px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    position:sticky;
+    top:0;
+    z-index:999;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+}
+
+header h2{
+
+    font-size:30px;
+
+}
+
+.buttons{
+
+    display:flex;
+    gap:15px;
+
+}
+
+button{
+
+    border:none;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:bold;
+
+}
+
+.back{
+
+    background:white;
+    color:#198754;
+
+    padding:12px 25px;
+    border-radius:30px;
+
+}
+
+.logout{
+
+    background:#dc3545;
+    color:white;
+
+    padding:12px 25px;
+    border-radius:30px;
+
+}
+
+.back:hover{
+
+    background:#198754;
+    color:white;
+
+}
+
+.logout:hover{
+
+    background:#bb2d3b;
+
+}
+
+/*================ CONTAINER ================*/
+
+.container{
+
+    width:92%;
+    max-width:1300px;
+    margin:40px auto;
+
+}
+
+/*================ HERO ================*/
+
+.hero{
+
+    display:grid;
+    grid-template-columns:1.2fr .9fr;
+    gap:40px;
+
+    background:rgba(255,255,255,.92);
+
+    padding:40px;
+
+    border-radius:20px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+    align-items:center;
+
+}
+
+.hero h1{
+
+    font-size:48px;
+    color:#198754;
+    margin-bottom:20px;
+
+}
+
+.hero p{
+
+    font-size:18px;
+    line-height:32px;
+    color:#555;
+
+}
+
+.hero-buttons{
+
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+
+}
+
+.primary-btn{
+
+    background:#198754;
+    color:white;
+
+    padding:14px 28px;
+    border-radius:30px;
+
+}
+
+.secondary-btn{
+
+    background:white;
+    color:#198754;
+
+    border:2px solid #198754;
+
+    padding:14px 28px;
+    border-radius:30px;
+
+}
+
+.primary-btn:hover{
+
+    transform:translateY(-4px);
+
+}
+
+.secondary-btn:hover{
+
+    background:#198754;
+    color:white;
+
+}
+
+.hero img{
+
+    width:100%;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+}
+
+/*================ CARDS ================*/
+
+.cards{
+
+    margin-top:40px;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+
+}
+
+.card{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:18px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+    border-top:5px solid #20c997;
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.card h3{
+
+    color:#198754;
+    margin-bottom:15px;
+
+}
+
+.card p{
+
+    color:#666;
+    line-height:28px;
+
+}
+
+/*================ GALLERY ================*/
+
+.gallery{
+
+    margin-top:45px;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+
+}
+
+.gallery img{
+
+    width:100%;
+    height:250px;
+
+    object-fit:cover;
+
+    border-radius:18px;
+
+    transition:.4s;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+
+}
+
+.gallery img:hover{
+
+    transform:scale(1.05);
+
+}
+
+/*================ INFO ================*/
+
+.info{
+
+    margin-top:45px;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+
+}
+
+.info-box{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:18px;
+
+    border-left:6px solid #198754;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+}
+
+.info-box h3{
+
+    color:#198754;
+    margin-bottom:15px;
+
+}
+
+.info-box ul{
+
+    margin-left:20px;
+    line-height:30px;
+    color:#555;
+
+}
+
+/*================ ACTION ================*/
+
+.action{
+
+    margin:50px 0;
+    text-align:center;
+
+}
+
+.action button{
+
+    background:linear-gradient(135deg,#198754,#20c997);
+
+    color:white;
+
+    padding:16px 40px;
+
+    border-radius:35px;
+
+    font-size:18px;
+
+}
+
+.action button:hover{
+
+    transform:translateY(-4px);
+
+}
+
+/*================ FOOTER ================*/
+
+footer{
+
+    background:#198754;
+
+    color:white;
+
+    text-align:center;
+
+    padding:25px;
+
+    margin-top:50px;
+
+}
+
+/*================ RESPONSIVE ================*/
+
+@media(max-width:900px){
+
+.hero{
+
+grid-template-columns:1fr;
+text-align:center;
+
+}
+
+.gallery{
+
+grid-template-columns:1fr;
+
+}
+
+header{
+
+flex-direction:column;
+gap:15px;
+
+}
+
+.buttons{
+
+width:100%;
+flex-direction:column;
+
+}
+
+.buttons button{
+
+width:100%;
+
+}
+
+.hero-buttons{
+
+justify-content:center;
+flex-wrap:wrap;
+
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<h2>💊 Prescription Dashboard</h2>
+
+<div class="buttons">
+
+<button class="back">← Back</button>
+
+<button class="logout">Logout</button>
+
+</div>
+
+</header>
+
+<div class="container">
+
+<section class="hero">
+
+<div>
+
+<h1>Prescription Dashboard</h1>
+
+<p>
+
+Manage patient prescriptions, medicines, dosage instructions,
+treatment plans and prescription history in one secure dashboard.
+Ensure accurate medication records and improve patient care with
+a modern prescription management system.
+
+</p>
+
+<div class="hero-buttons">
+
+<button class="primary-btn">View Prescriptions</button>
+
+<button class="secondary-btn">Add Prescription</button>
+
+</div>
+
+</div>
+
+<div>
+
+<img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=900&q=80">
+
+</div>
+
+</section>
+
+<section class="cards">
+
+<div class="card">
+<h3>💊 Prescriptions</h3>
+<p>View, edit and manage all patient prescriptions securely.</p>
+</div>
+
+<div class="card">
+<h3>📋 Medicine Details</h3>
+<p>Store medicine names, dosage, frequency and duration.</p>
+</div>
+
+<div class="card">
+<h3>🩺 Patient History</h3>
+<p>Access previous prescriptions and treatment records instantly.</p>
+</div>
+
+<div class="card">
+<h3>📄 Digital Records</h3>
+<p>Maintain electronic prescriptions for faster healthcare service.</p>
+</div>
+
+</section>
+
+<section class="gallery">
+
+<img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80">
+
+<img src="https://images.unsplash.com/photo-1576671081837-49000212a370?auto=format&fit=crop&w=600&q=80">
+
+<img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=600&q=80">
+
+</section>
+
+<section class="info">
+
+<div class="info-box">
+
+<h3>Prescription Features</h3>
+
+<ul>
+
+<li>Create New Prescription</li>
+<li>Update Existing Records</li>
+<li>Medicine Dosage Tracking</li>
+<li>Patient Medication History</li>
+<li>Printable Prescription</li>
+
+</ul>
+
+</div>
+
+<div class="info-box">
+
+<h3>Benefits</h3>
+
+<ul>
+
+<li>Secure Digital Storage</li>
+<li>Fast Prescription Search</li>
+<li>Error-Free Medication Records</li>
+<li>Easy Doctor Access</li>
+<li>Improved Patient Safety</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<div class="action">
+
+<button onclick="managePrescription()">Manage Prescriptions</button>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 CareLink Healthcare Management System | Prescription Dashboard
+
+</footer>
+<script>
+
+function managePrescription() {
+    window.location.href = "prescription.html";
+}
+
+</script>
+
+</body>
+
+</html>

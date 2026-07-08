@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareLink | Appointments</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --ink:#132A26;
+  --paper:#F2F6F3;
+  --paper-dim:#E7EFE8;
+  --pine:#1F5C4E;
+  --pine-dark:#123B31;
+  --gold:#D9A441;
+  --coral:#D9534F;
+  --sky:#3D74B6;
+  --leaf:#3E8E5A;
+  --line: rgba(19,42,38,.13);
+  --shadow: 0 14px 34px rgba(18,45,38,.12);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  font-family:"Inter",sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  min-height:100vh;
+}
+
+h2,h3{ font-family:"Fraunces",serif; font-weight:600; }
+
+/* ---------- HEADER ---------- */
+
+header{
+  background:var(--pine-dark);
+  color:white;
+  padding:18px 36px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:60;
+  box-shadow:0 6px 20px rgba(0,0,0,.22);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand i{ color:var(--coral); font-size:22px; }
+
+.brand-text h2{ font-size:21px; line-height:1.1; }
+.brand-text span{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:11.5px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.6);
+}
+
+.header-buttons{ display:flex; align-items:center; gap:12px; }
+
+.dashboard-btn, .logout{
+  border:none;
+  padding:10px 20px;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:14px;
+  transition:.25s;
+}
+
+.dashboard-btn{
+  background:transparent;
+  color:white;
+  border:1px solid rgba(255,255,255,.35);
+}
+
+.dashboard-btn:hover{ background:rgba(255,255,255,.12); }
+
+.logout{
+  background:var(--gold);
+  color:var(--pine-dark);
+}
+
+.logout:hover{ background:#c78f31; }
+
+/* ---------- CONTAINER ---------- */
+
+.container{
+  width:94%;
+  max-width:1200px;
+  margin:34px auto 70px;
+}
+
+/* ---------- OPERATIONS TAB BAR ---------- */
+
+.operations{
+  background:white;
+  border-radius:18px;
+  padding:24px;
+  box-shadow:var(--shadow);
+  margin-bottom:26px;
+  border:1px solid var(--line);
+}
+
+.operations-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom:18px;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.operations-head h3{ color:var(--pine-dark); font-size:20px; }
+
+.operations-head p{
+  font-size:13.5px;
+  color:#4d6560;
+}
+
+.tab-group{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.tab-group button{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 20px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--pine-dark);
+  border-radius:30px;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.tab-group button i{ font-size:13px; color:var(--pine); }
+
+.tab-group button:hover{
+  background:var(--pine);
+  color:white;
+  transform:translateY(-2px);
+}
+
+.tab-group button:hover i{ color:var(--gold); }
+
+.tab-group button.is-active{
+  background:var(--pine-dark);
+  color:white;
+  border-color:var(--pine-dark);
+}
+
+.tab-group button.is-active i{ color:var(--gold); }
+
+.tab-group button.danger:hover{ background:var(--coral); }
+
+/* ---------- PANEL ---------- */
+
+.panel{
+  display:none;
+  background:white;
+  border-radius:18px;
+  padding:30px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--line);
+  animation:fade .3s ease;
+}
+
+.panel.active{ display:block; }
+
+@keyframes fade{
+  from{ opacity:0; transform:translateY(14px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+.panel-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:24px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--line);
+}
+
+.panel-head .icon{
+  width:42px; height:42px;
+  border-radius:12px;
+  background:var(--paper-dim);
+  color:var(--pine);
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px;
+}
+
+.panel-head h3{ color:var(--pine-dark); font-size:20px; }
+.panel-head p{ font-size:13px; color:#4d6560; margin-top:2px; }
+
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px 22px;
+}
+
+.form-group{ margin-bottom:0; }
+
+.form-group.full{ grid-column:1 / -1; }
+
+.form-group label{
+  display:block;
+  margin-bottom:7px;
+  font-weight:600;
+  font-size:13.5px;
+  color:var(--pine-dark);
+}
+
+.form-group input{
+  width:100%;
+  padding:11px 13px;
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  font-size:14.5px;
+  font-family:"Inter",sans-serif;
+  color:var(--ink);
+  transition:.2s;
+}
+
+.form-group input:focus{
+  outline:none;
+  border-color:var(--pine);
+  box-shadow:0 0 0 4px rgba(31,92,78,.12);
+}
+
+.submit-btn{
+  margin-top:22px;
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:30px;
+  background:var(--pine);
+  color:white;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.submit-btn:hover{ background:var(--pine-dark); }
+
+.submit-btn.danger{ background:var(--coral); }
+.submit-btn.danger:hover{ background:#c14742; }
+
+/* ---------- RESPONSE ---------- */
+
+.response{
+  margin-top:22px;
+  background:var(--paper-dim);
+  border-left:5px solid var(--pine);
+  border-radius:12px;
+  padding:16px 18px;
+  display:none;
+  overflow:auto;
+}
+
+.response.error{ border-left-color:var(--coral); background:#FBEAE9; color:#7a2a27; }
+
+.response h4{
+  font-family:"Inter",sans-serif;
+  font-size:14px;
+  color:var(--pine-dark);
+  margin-bottom:10px;
+}
+
+.response pre{
+  white-space:pre-wrap;
+  word-break:break-word;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:12.5px;
+  color:#2c433d;
+}
+
+/* ---------- TABLE ---------- */
+
+.table-wrap{
+  overflow-x:auto;
+  border-radius:14px;
+  border:1px solid var(--line);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:820px;
+}
+
+table th{
+  background:var(--pine-dark);
+  color:white;
+  padding:13px 14px;
+  font-size:12.5px;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+  text-align:left;
+  white-space:nowrap;
+}
+
+table td{
+  padding:12px 14px;
+  border-bottom:1px solid var(--line);
+  font-size:14px;
+  white-space:nowrap;
+}
+
+table tr:nth-child(even){ background:var(--paper); }
+table tr:hover{ background:var(--paper-dim); }
+
+.badge{
+  display:inline-block;
+  padding:5px 12px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:700;
+  text-transform:capitalize;
+}
+
+.badge.scheduled{ background:#E4EEFA; color:var(--sky); }
+.badge.completed{ background:#E4F3E9; color:var(--leaf); }
+.badge.cancelled{ background:#FBEAE9; color:var(--coral); }
+.badge.default{ background:var(--paper-dim); color:var(--pine-dark); }
+
+.row-actions{ display:flex; gap:8px; }
+
+.row-actions button{
+  border:none;
+  padding:7px 13px;
+  border-radius:30px;
+  font-size:12.5px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.row-actions .edit-btn{ background:var(--paper-dim); color:var(--pine-dark); }
+.row-actions .edit-btn:hover{ background:var(--pine); color:white; }
+
+.row-actions .cancel-btn{ background:#FBEAE9; color:var(--coral); }
+.row-actions .cancel-btn:hover{ background:var(--coral); color:white; }
+
+.empty-state{
+  text-align:center;
+  padding:30px 10px;
+  color:#5c716b;
+  font-size:14px;
+}
+
+/* ---------- MOBILE ---------- */
+
+@media(max-width:768px){
+
+  header{ padding:14px 18px; flex-wrap:wrap; gap:10px; }
+  .container{ margin:24px auto 50px; }
+  .tab-group{ flex-direction:column; }
+  .tab-group button{ width:100%; justify-content:center; }
+  .form-grid{ grid-template-columns:1fr; }
+  .operations, .panel{ padding:20px; }
+  table{ font-size:12.5px; }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <i class="fa-solid fa-calendar-check"></i>
+    <div class="brand-text">
+      <h2>CareLink</h2>
+      <span>Appointment Desk</span>
+    </div>
+  </div>
+
+  <div class="header-buttons">
+    <button class="dashboard-btn" onclick="goDashboard()">
+      <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </button>
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="operations">
+    <div class="operations-head">
+      <div>
+        <h3>Appointment Desk</h3>
+        <p>Book, review, and manage patient appointments across every doctor on schedule.</p>
+      </div>
+    </div>
+
+    <div class="tab-group">
+      <button data-panel="addPanel" onclick="showPanel('addPanel', this)"><i class="fa-solid fa-calendar-plus"></i> Book Appointment</button>
+      <button data-panel="allPanel" onclick="showPanel('allPanel', this)"><i class="fa-solid fa-list-check"></i> All Appointments</button>
+      <button data-panel="idPanel" onclick="showPanel('idPanel', this)"><i class="fa-solid fa-magnifying-glass"></i> Find by ID</button>
+      <button data-panel="medPanel" onclick="showPanel('medPanel', this)"><i class="fa-solid fa-pills"></i> Search by Medication</button>
+      <button data-panel="updatePanel" onclick="showPanel('updatePanel', this)"><i class="fa-solid fa-pen-to-square"></i> Edit Appointment</button>
+      <button data-panel="patchPanel" onclick="showPanel('patchPanel', this)"><i class="fa-solid fa-clipboard-check"></i> Update Status</button>
+      <button data-panel="deletePanel" class="danger" onclick="showPanel('deletePanel', this)"><i class="fa-solid fa-calendar-xmark"></i> Cancel Appointment</button>
+    </div>
+  </div>
+
+  <!-- ================= ADD APPOINTMENT ================= -->
+
+  <div class="panel" id="addPanel">
+    <div class="panel-head">
+      <div class="icon"><i class="fa-solid fa-calendar-plus"></i></div>
+      <div>
+        <h3>Book a New Appointment</h3>
+        <p>Assign a doctor and patient, then confirm the visit details.</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Doctor</label>
+        <input type="text" id="doctor" placeholder="e.g. Dr. Priya Nair">
+      </div>
+
+      <div class="form-group">
+        <label>Patient</label>
+        <input type="text" id="patient" placeholder="Patient full name">
+      </div>
+
+      <div class="form-group">
+        <label>Status</label>
+        <input type="text" id="status" placeholder="Scheduled / Completed / Cancelled">
+      </div>
+
+      <div class="form-group">
+        <label>Reason For Visit</label>
+        <input type="text" id="reasonforvisit" placeholder="e.g. Routine check-up">
+      </div>
+
+      <div class="form-group">
+        <label>Date &amp; Time</label>
+        <input type="datetime-local" id="datetime">
+      </div>
+
+      <div class="form-group">
+        <label>Diagnosis</label>
+        <input type="text" id="diagnosis" placeholder="Optional, added after visit">
+      </div>
+
+      <div class="form-group full">
+        <label>Medication</label>
+        <input type="text" id="medication" placeholder="Optional, added after visit">
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="addAppointment()">Save Appointment</button>
+
+    <div class="response" id="addResponse"></div>
+  </div>
+
+  <!-- ================= GET ALL ================= -->
+
+  <div class="panel" id="allPanel">
+    <div class="panel-head">
+      <div class="icon"><i class="fa-solid fa-list-check"></i></div>
+      <div>
+        <h3>All Appointments</h3>
+        <p>The full schedule across every doctor, most recent activity included.</p>
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="getAppointments()">Load Appointments</button>
+
+    <div class="response" id="allResponse"></div>
+  </div>
+
+  <!-- ================= GET BY ID ================= -->
+
+  <div class="panel" id="idPanel">
+    <div class="panel-head">
+      <div class="icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+      <div>
+        <h3>Find Appointment by ID</h3>
+        <p>Pull up a single appointment record instantly.</p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Appointment ID</label>
+      <input type="number" id="searchId" placeholder="e.g. 1042">
+    </div>
+
+    <button class="submit-btn" onclick="getAppointmentById()">Search</button>
+
+    <div class="response" id="idResponse"></div>
+  </div>
+
+  <!-- ================= GET BY MEDICATION ================= -->
+
+  <div class="panel" id="medPanel">
+    <div class="panel-head">
+      <div class="icon"><i class="fa-solid fa-pills"></i></div>
+      <div>
+        <h3>Search by Medication</h3>
+        <p>Find every appointment where a specific medication was prescribed.</p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Medication</label>
+      <input type="text" id="searchMedication" placeholder="e.g. Amoxicillin">
+    </div>
+
+    <button class="submit-btn" onclick="getMedication()">Search</button>
+
+    <div class="response" id="medResponse"></div>
+  </div>
+
+  <!-- ================= UPDATE ================= -->
+
+  <div class="panel" id="updatePanel">
+    <div class="panel-head">
+      <div class="icon"><i class="fa-solid fa-pen-to-square"></i></div>
+      <div>
+        <h3>Edit Appointment</h3>
+        <p>Update any field on an existing appointment record.</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Appointment ID</label>
+        <input type="number" id="updateId" placeholder="e.g. 1042">
+      </div>
+
+      <div class="form-group">
+        <label>Doctor</label>
+        <input type="text" id="updateDoctor">
+      </div>
+
+      <div class="form-group">
+        <label>Patient</label>
+        <input type="text" id="updatePatient">
+      </div>
+
+      <div class="form-group">
+        <label>Status</label>
+        <input type="text" id="updateStatus">
+      </div>
+
+      <div class="form-group">
+        <label>Reason</label>
+        <input type="text" id="updateReason">
+      </div>
+
+      <div class="form-group">
+        <label>Date &amp; Time</label>
+        <input type="datetime-local" id="updateDatetime">
+      </div>
+
+      <div class="form-group">
+        <label>Diagnosis</label>
+        <input type="text" id="updateDiagnosis">
+      </div>
+
+      <div class="form-group full">
+        <label>Medication</label>
+        <input type="text" id="updateMedication">
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="updateAppointment()">Save Changes</button>
+
+    <div class="response" id="updateResponse"></div>
+  </div>
+
+  <!-- ================= PATCH ================= -->
+
+  <div class="panel" id="patchPanel">
+    <div class="panel-head">
+      <div class="icon"><i class="fa-solid fa-clipboard-check"></i></div>
+      <div>
+        <h3>Update Appointment Status</h3>
+        <p>Quickly mark an appointment as scheduled, completed, or cancelled.</p>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom:18px;">
+      <label>Appointment ID</label>
+      <input type="number" id="patchId" placeholder="e.g. 1042">
+    </div>
+
+    <div class="form-group">
+      <label>New Status</label>
+      <input type="text" id="patchStatus" placeholder="Scheduled / Completed / Cancelled">
+    </div>
+
+    <button class="submit-btn" onclick="patchAppointment()">Update Status</button>
+
+    <div class="response" id="patchResponse"></div>
+  </div>
+
+  <!-- ================= DELETE ================= -->
+
+  <div class="panel" id="deletePanel">
+    <div class="panel-head">
+      <div class="icon" style="background:#FBEAE9;color:var(--coral);"><i class="fa-solid fa-calendar-xmark"></i></div>
+      <div>
+        <h3>Cancel Appointment</h3>
+        <p>This permanently removes the appointment record. Confirm before continuing.</p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Appointment ID</label>
+      <input type="number" id="deleteId" placeholder="e.g. 1042">
+    </div>
+
+    <button class="submit-btn danger" onclick="deleteAppointment()">Cancel Appointment</button>
+
+    <div class="response" id="deleteResponse"></div>
+  </div>
+
+</div>
+
+<script>
+
+const API="https://fullstackcarelinkbackend.onrender.com";
+const token=localStorage.getItem("jwt_token");
+
+if(!token){
+    alert("Please login first");
+    window.location.href="../login.html";
+}
+
+function logout(){
+    localStorage.removeItem("jwt_token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("role");
+    window.location.href="../login.html";
+}
+
+function goDashboard(){
+    window.location.href="../dashboard/dashboard.html";
+}
+
+function showPanel(id, btn){
+
+    document.querySelectorAll(".panel").forEach(panel=>{
+        panel.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll(".tab-group button").forEach(b=>{
+        b.classList.remove("is-active");
+    });
+
+    if(btn){ btn.classList.add("is-active"); }
+
+}
+
+function showResponse(id,msg,isError){
+
+    const box=document.getElementById(id);
+
+    box.style.display="block";
+    box.classList.toggle("error", !!isError);
+
+    box.innerHTML=msg;
+
+}
+
+function statusBadge(status){
+
+    const clean=(status||"").toString().trim().toLowerCase();
+    let cls="default";
+
+    if(clean==="scheduled"){ cls="scheduled"; }
+    else if(clean==="completed"){ cls="completed"; }
+    else if(clean==="cancelled" || clean==="canceled"){ cls="cancelled"; }
+
+    return "<span class=\"badge "+cls+"\">"+(status||"—")+"</span>";
+
+}
+
+/* =======================
+   ADD APPOINTMENT
+======================= */
+
+async function addAppointment(){
+
+const body={
+
+doctor:document.getElementById("doctor").value,
+patient:document.getElementById("patient").value,
+status:document.getElementById("status").value,
+reasonforvisit:document.getElementById("reasonforvisit").value,
+datetime:document.getElementById("datetime").value,
+diagnosis:document.getElementById("diagnosis").value,
+medication:document.getElementById("medication").value
+
+};
+
+try{
+
+const response=await fetch(API+"/app/postapp",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+token
+},
+
+body:JSON.stringify(body)
+
+});
+
+const data=await response.json();
+
+showResponse("addResponse",
+
+"<h4>Appointment booked successfully</h4><pre>"+JSON.stringify(data,null,2)+"</pre>");
+
+}catch(e){
+
+showResponse("addResponse","Could not reach the server. Please try again.",true);
+
+}
+
+}
+
+/* =======================
+   GET ALL
+======================= */
+
+async function getAppointments(){
+
+try{
+
+const response=await fetch(API+"/app/getapp",{
+
+headers:{
+"Authorization":"Bearer "+token
+}
+
+});
+
+const data=await response.json();
+
+if(!Array.isArray(data) || data.length===0){
+
+showResponse("allResponse","<div class=\"empty-state\">No appointments on the schedule yet.</div>");
+return;
+
+}
+
+let html="<div class=\"table-wrap\"><table>";
+
+html+="<tr>";
+html+="<th>ID</th>";
+html+="<th>Doctor</th>";
+html+="<th>Patient</th>";
+html+="<th>Status</th>";
+html+="<th>Reason</th>";
+html+="<th>Date</th>";
+html+="<th>Diagnosis</th>";
+html+="<th>Medication</th>";
+html+="<th>Actions</th>";
+html+="</tr>";
+
+data.forEach(app=>{
+
+html+="<tr>";
+
+html+="<td>"+app.id+"</td>";
+html+="<td>"+app.doctor+"</td>";
+html+="<td>"+app.patient+"</td>";
+html+="<td>"+statusBadge(app.status)+"</td>";
+html+="<td>"+app.reasonforvisit+"</td>";
+html+="<td>"+app.datetime+"</td>";
+html+="<td>"+(app.diagnosis||"—")+"</td>";
+html+="<td>"+(app.medication||"—")+"</td>";
+html+="<td><div class=\"row-actions\">";
+html+="<button class=\"edit-btn\" onclick='prefillUpdate("+JSON.stringify(app)+")'>Edit</button>";
+html+="<button class=\"cancel-btn\" onclick=\"prefillCancel("+app.id+")\">Cancel</button>";
+html+="</div></td>";
+
+html+="</tr>";
+
+});
+
+html+="</table></div>";
+
+showResponse("allResponse",html);
+
+}catch(e){
+
+showResponse("allResponse","Could not reach the server. Please try again.",true);
+
+}
+
+}
+
+/* Convenience helpers: jump to Edit / Cancel panels prefilled from a table row */
+
+function prefillUpdate(app){
+
+    document.getElementById("updateId").value=app.id;
+    document.getElementById("updateDoctor").value=app.doctor||"";
+    document.getElementById("updatePatient").value=app.patient||"";
+    document.getElementById("updateStatus").value=app.status||"";
+    document.getElementById("updateReason").value=app.reasonforvisit||"";
+    document.getElementById("updateDatetime").value=app.datetime||"";
+    document.getElementById("updateDiagnosis").value=app.diagnosis||"";
+    document.getElementById("updateMedication").value=app.medication||"";
+
+    showPanel("updatePanel", document.querySelector('[data-panel="updatePanel"]'));
+
+}
+
+function prefillCancel(id){
+
+    document.getElementById("deleteId").value=id;
+    showPanel("deletePanel", document.querySelector('[data-panel="deletePanel"]'));
+
+}
+
+/* =======================
+   GET BY ID
+======================= */
+
+async function getAppointmentById(){
+
+const id=document.getElementById("searchId").value;
+
+try{
+
+const response=await fetch(API+"/app/getapp/"+id,{
+
+headers:{
+"Authorization":"Bearer "+token
+}
+
+});
+
+const app=await response.json();
+
+showResponse("idResponse",
+
+"<pre>"+JSON.stringify(app,null,2)+"</pre>");
+
+}catch(e){
+
+showResponse("idResponse","No appointment found with that ID.",true);
+
+}
+
+}
+
+/* =======================
+   GET BY MEDICATION
+======================= */
+
+async function getMedication(){
+
+const medication=document.getElementById("searchMedication").value;
+
+try{
+
+const response=await fetch(API+"/app/getapp/medication/"+medication,{
+
+headers:{
+"Authorization":"Bearer "+token
+}
+
+});
+
+const app=await response.json();
+
+showResponse("medResponse",
+
+"<pre>"+JSON.stringify(app,null,2)+"</pre>");
+
+}catch(e){
+
+showResponse("medResponse","No matching records found.",true);
+
+}
+
+}
+
+/* =======================
+   UPDATE APPOINTMENT
+======================= */
+
+async function updateAppointment(){
+
+const id=document.getElementById("updateId").value;
+
+const body={
+
+doctor:document.getElementById("updateDoctor").value,
+patient:document.getElementById("updatePatient").value,
+status:document.getElementById("updateStatus").value,
+reasonforvisit:document.getElementById("updateReason").value,
+datetime:document.getElementById("updateDatetime").value,
+diagnosis:document.getElementById("updateDiagnosis").value,
+medication:document.getElementById("updateMedication").value
+
+};
+
+try{
+
+const response=await fetch(API+"/app/update/"+id,{
+
+method:"PUT",
+
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+token
+},
+
+body:JSON.stringify(body)
+
+});
+
+const data=await response.json();
+
+showResponse("updateResponse",
+
+"<h4>Appointment updated</h4><pre>"+JSON.stringify(data,null,2)+"</pre>");
+
+}catch(e){
+
+showResponse("updateResponse","Update failed. Please try again.",true);
+
+}
+
+}
+
+/* =======================
+   PATCH APPOINTMENT
+======================= */
+
+async function patchAppointment(){
+
+const id=document.getElementById("patchId").value;
+
+const body={
+
+status:document.getElementById("patchStatus").value
+
+};
+
+try{
+
+const response=await fetch(API+"/app/patch/"+id,{
+
+method:"PATCH",
+
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+token
+},
+
+body:JSON.stringify(body)
+
+});
+
+const data=await response.json();
+
+showResponse("patchResponse",
+
+"<h4>Status updated</h4><pre>"+JSON.stringify(data,null,2)+"</pre>");
+
+}catch(e){
+
+showResponse("patchResponse","Could not update status.",true);
+
+}
+
+}
+
+/* =======================
+   DELETE APPOINTMENT
+======================= */
+
+async function deleteAppointment(){
+
+const id=document.getElementById("deleteId").value;
+
+if(!confirm("Cancel appointment "+id+"? This cannot be undone.")){
+
+return;
+
+}
+
+try{
+
+const response=await fetch(API+"/app/delete/"+id,{
+
+method:"DELETE",
+
+headers:{
+
+"Authorization":"Bearer "+token
+
+}
+
+});
+
+const data=await response.json();
+
+showResponse("deleteResponse",
+
+"<h4>Appointment cancelled</h4><pre>"+JSON.stringify(data,null,2)+"</pre>");
+
+}catch(e){
+
+showResponse("deleteResponse","Could not cancel the appointment.",true);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareLink | Register</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:linear-gradient(rgba(0,128,128,.6),rgba(0,128,128,.6)),
+    url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=1200");
+    background-size:cover;
+    background-position:center;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.register-box{
+    width:420px;
+    background:#fff;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+h1{
+    text-align:center;
+    color:#008080;
+    margin-bottom:30px;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+input,select{
+
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:16px;
+
+}
+
+button{
+
+    width:100%;
+    padding:14px;
+    margin-top:25px;
+    background:#008080;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:18px;
+
+}
+
+button:hover{
+
+    background:#006666;
+
+}
+
+button:disabled{
+
+    background:gray;
+
+}
+
+#error{
+
+    color:red;
+    text-align:center;
+    margin-top:15px;
+    display:none;
+
+}
+
+#success{
+
+    color:green;
+    text-align:center;
+    margin-top:15px;
+    display:none;
+
+}
+
+.links{
+
+    text-align:center;
+    margin-top:20px;
+
+}
+
+.links a{
+
+    text-decoration:none;
+    color:#008080;
+    font-weight:bold;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="register-box">
+
+<h1>CareLink Registration</h1>
+
+<form id="registerForm">
+
+<label>Email</label>
+
+<input
+type="email"
+id="email"
+placeholder="Enter Email"
+required>
+
+<label>Password</label>
+
+<input
+type="password"
+id="password"
+placeholder="Enter Password"
+required>
+
+<label>Role</label>
+
+<select id="role">
+
+<option value="">Select Role</option>
+
+<option value="PATIENT">Patient</option>
+
+<option value="DOCTOR">Doctor</option>
+
+<option value="CLINIC_ADMIN">clinic_Admin</option>
+
+</select>
+
+<div id="error"></div>
+
+<div id="success"></div>
+
+<button
+type="submit"
+id="registerBtn">
+
+Register
+
+</button>
+
+</form>
+
+<div class="links">
+
+Already have an account?
+
+<a href="login.html">
+
+Login Here
+
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+const API="https://fullstackcarelinkbackend.onrender.com";
+
+document.getElementById("registerForm").addEventListener("submit",registerUser);
+
+async function registerUser(e){
+
+e.preventDefault();
+
+const email=document.getElementById("email").value.trim();
+
+const password=document.getElementById("password").value;
+
+const role=document.getElementById("role").value;
+
+const error=document.getElementById("error");
+
+const success=document.getElementById("success");
+
+const btn=document.getElementById("registerBtn");
+
+error.style.display="none";
+
+success.style.display="none";
+
+if(email==="" || password==="" || role===""){
+
+error.innerHTML="Please fill all fields.";
+
+error.style.display="block";
+
+return;
+
+}
+
+if(password.length<6){
+
+error.innerHTML="Password must be at least 6 characters.";
+
+error.style.display="block";
+
+return;
+
+}
+
+btn.disabled=true;
+
+btn.innerHTML="Registering...";
+
+try{
+
+const response=await fetch(API+"/account/register",{
+
+method:"POST",
+
+headers:{
+
+"Content-Type":"application/json"
+
+},
+
+body:JSON.stringify({
+
+email:email,
+
+password:password,
+
+role:role,
+
+active:true
+
+})
+
+});
+
+if(response.ok){
+
+success.innerHTML="Registration Successful!";
+
+success.style.display="block";
+
+document.getElementById("registerForm").reset();
+
+setTimeout(function(){
+
+window.location.href="login.html";
+
+},1500);
+
+}
+else{
+
+const msg=await response.text();
+
+error.innerHTML=msg;
+
+error.style.display="block";
+
+}
+
+}
+catch(err){
+
+console.log(err);
+
+error.innerHTML="Unable to connect to Spring Boot Server.";
+
+error.style.display="block";
+
+}
+finally{
+
+btn.disabled=false;
+
+btn.innerHTML="Register";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

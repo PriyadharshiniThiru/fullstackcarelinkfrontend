@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --bg:#F5F8F6;
+    --surface:#FFFFFF;
+    --ink:#1F2A28;
+    --ink-soft:#5E706B;
+    --deep:#1F6650;
+    --mid:#3F9C7C;
+    --soft:#E4F2EC;
+    --blood:#B23A48;
+    --blood-soft:#F8E4E6;
+    --line:#DCEAE3;
+    --radius:16px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    color:var(--deep);
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:var(--deep);
+    color:white;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand-mark{
+    width:38px;
+    height:38px;
+    border-radius:10px;
+    background:var(--mid);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+.brand h2{
+    color:white;
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:.2px;
+}
+
+.brand span{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    color:var(--soft);
+    letter-spacing:.6px;
+    text-transform:uppercase;
+    opacity:.85;
+}
+
+.header-buttons{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.dashboard-btn,.logout{
+    border:1px solid rgba(255,255,255,.35);
+    background:transparent;
+    color:white;
+    padding:10px 20px;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:14px;
+    font-family:'Inter',sans-serif;
+    transition:.25s;
+}
+
+.dashboard-btn:hover{
+    background:rgba(255,255,255,.12);
+}
+
+.logout{
+    background:white;
+    color:var(--deep);
+    border-color:white;
+}
+
+.logout:hover{
+    background:var(--soft);
+}
+
+/* ================= CONTAINER ================= */
+
+.container{
+    width:92%;
+    max-width:1180px;
+    margin:40px auto 70px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:28px;
+    margin-bottom:34px;
+    align-items:stretch;
+}
+
+.hero-intro{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.eyebrow{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+    color:var(--mid);
+    margin-bottom:10px;
+}
+
+.hero-intro h1{
+    font-size:36px;
+    font-weight:600;
+    line-height:1.15;
+    margin-bottom:14px;
+}
+
+.hero-intro p{
+    color:var(--ink-soft);
+    font-size:15.5px;
+    line-height:1.6;
+    max-width:46ch;
+}
+
+/* medical ID card, signature element */
+
+.id-card{
+    background:var(--surface);
+    border-radius:var(--radius);
+    box-shadow:0 10px 30px rgba(31,102,80,.1);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+}
+
+.id-card .id-top{
+    background:var(--deep);
+    color:white;
+    padding:16px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.id-top .id-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    color:var(--soft);
+}
+
+.id-top .id-title svg{
+    width:15px;
+    height:15px;
+    stroke:var(--soft);
+}
+
+.id-top .id-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    opacity:.85;
+}
+
+.id-card .id-body{
+    padding:22px;
+    display:flex;
+    gap:16px;
+    align-items:center;
+}
+
+.id-body img{
+    width:64px;
+    height:64px;
+    border-radius:14px;
+    object-fit:cover;
+    background:var(--soft);
+    flex-shrink:0;
+}
+
+.id-body .id-name{
+    font-family:'Fraunces',serif;
+    font-size:19px;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.id-body .id-contact{
+    font-size:12.5px;
+    color:var(--ink-soft);
+}
+
+.blood-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    background:var(--blood-soft);
+    color:var(--blood);
+    font-weight:700;
+    font-size:13px;
+    padding:5px 12px;
+    border-radius:20px;
+    margin-top:8px;
+}
+
+.id-card .id-strip{
+    background:var(--soft);
+    padding:12px 22px;
+    font-size:12px;
+    color:var(--ink-soft);
+    text-align:center;
+    letter-spacing:.3px;
+}
+
+.id-empty{
+    padding:22px;
+    color:var(--ink-soft);
+    font-size:14px;
+    line-height:1.6;
+}
+
+/* stat pills */
+
+.stat-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    margin-bottom:44px;
+}
+
+.stat{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 20px;
+}
+
+.stat .num{
+    font-family:'Fraunces',serif;
+    font-size:30px;
+    font-weight:600;
+    color:var(--deep);
+}
+
+.stat .lbl{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:2px;
+}
+
+/* ================= ROSTER ================= */
+
+.section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.section-head h3{
+    font-size:22px;
+    font-weight:600;
+}
+
+.section-head p{
+    color:var(--ink-soft);
+    font-size:14px;
+}
+
+.roster-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:16px;
+    margin-bottom:50px;
+}
+
+.patient-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.patient-card .pc-top{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.patient-card img{
+    width:46px;
+    height:46px;
+    border-radius:12px;
+    object-fit:cover;
+    background:var(--soft);
+    flex-shrink:0;
+}
+
+.patient-card .pc-name{
+    font-weight:600;
+    font-size:14.5px;
+    line-height:1.25;
+}
+
+.patient-card .pc-id{
+    font-size:11px;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;
+}
+
+.patient-card .pc-meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-top:1px dashed var(--line);
+    padding-top:10px;
+    margin-top:2px;
+}
+
+.patient-card .pc-contact{
+    font-size:12px;
+    color:var(--ink-soft);
+}
+
+.patient-card .pc-contact b{
+    color:var(--ink);
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+}
+
+.roster-empty{
+    color:var(--ink-soft);
+    font-size:14px;
+    padding:20px 4px;
+    grid-column:1/-1;
+}
+
+/* ================= ACTIONS ================= */
+
+.action-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-bottom:10px;
+}
+
+.action-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    transition:.25s;
+}
+
+.action-card:hover{
+    box-shadow:0 10px 24px rgba(31,102,80,.08);
+    transform:translateY(-2px);
+    border-color:var(--mid);
+}
+
+.action-card .icon{
+    width:42px;
+    height:42px;
+    border-radius:10px;
+    background:var(--soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.action-card.danger .icon{
+    background:var(--blood-soft);
+}
+
+.action-card .icon svg{
+    width:20px;
+    height:20px;
+    stroke:var(--deep);
+}
+
+.action-card.danger .icon svg{
+    stroke:var(--blood);
+}
+
+.action-card h4{
+    font-size:17px;
+    font-weight:600;
+}
+
+.action-card p{
+    color:var(--ink-soft);
+    font-size:13.5px;
+    line-height:1.5;
+    flex:1;
+}
+
+.action-card button{
+    align-self:flex-start;
+    background:var(--deep);
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:13.5px;
+    font-family:'Inter',sans-serif;
+    transition:.25s;
+}
+
+.action-card button:hover{
+    background:var(--mid);
+}
+
+.action-card.danger button{
+    background:var(--blood);
+}
+
+.action-card.danger button:hover{
+    background:#96303c;
+}
+
+/* ================= PANEL ================= */
+
+.panel{
+    display:none;
+    background:var(--surface);
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    padding:30px;
+    margin-top:30px;
+    animation:fade .35s ease;
+}
+
+.panel.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+.panel-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:22px;
+}
+
+.panel-head h3{
+    font-size:20px;
+}
+
+.close-panel{
+    background:var(--soft);
+    border:none;
+    color:var(--deep);
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:15px;
+    line-height:1;
+}
+
+.close-panel:hover{
+    background:var(--line);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:7px;
+    font-weight:600;
+    font-size:13px;
+    color:var(--ink-soft);
+}
+
+.form-group input{
+    width:100%;
+    padding:11px 13px;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    font-size:14.5px;
+    font-family:'Inter',sans-serif;
+    transition:.2s;
+    background:var(--bg);
+}
+
+.form-group input:focus{
+    outline:none;
+    border-color:var(--mid);
+    background:white;
+}
+
+.submit-btn{
+    padding:12px 24px;
+    background:var(--deep);
+    color:white;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:14.5px;
+}
+
+.submit-btn:hover{
+    background:var(--mid);
+}
+
+.submit-btn.danger{
+    background:var(--blood);
+}
+
+.submit-btn.danger:hover{
+    background:#96303c;
+}
+
+.response{
+    margin-top:20px;
+    background:var(--soft);
+    border-left:4px solid var(--mid);
+    padding:16px 18px;
+    border-radius:10px;
+    display:none;
+    overflow:auto;
+}
+
+.response h3{
+    font-size:15px;
+    margin-bottom:8px;
+}
+
+pre{
+    white-space:pre-wrap;
+    word-break:break-word;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:4px;
+}
+
+table th{
+    background:var(--deep);
+    color:white;
+    padding:12px;
+    font-size:13px;
+    text-align:left;
+}
+
+table td{
+    padding:10px 12px;
+    border:1px solid var(--line);
+    font-size:13.5px;
+}
+
+table tr:nth-child(even){
+    background:var(--soft);
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+
+.hero{
+    grid-template-columns:1fr;
+}
+
+.stat-row{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.action-grid{
+    grid-template-columns:1fr;
+}
+
+.form-grid{
+    grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:600px){
+
+header{
+    flex-direction:column;
+    gap:12px;
+    padding:18px;
+}
+
+.hero-intro h1{
+    font-size:27px;
+}
+
+.id-body{
+    flex-direction:column;
+    text-align:center;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="brand">
+    <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 21s-7-4.35-9.5-8.5C.7 8.9 2.4 5 6 5c2 0 3.3 1 4 2 .7-1 2-2 4-2 3.6 0 5.3 3.9 3.5 7.5C19 16.65 12 21 12 21z"/></svg>
+    </div>
+    <div>
+        <h2>Patient Dashboard</h2>
+        <span>Patient records</span>
+    </div>
+</div>
+
+<div class="header-buttons">
+    <button class="dashboard-btn" onclick="goDashboard()">← Dashboard</button>
+    <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+</header>
+
+<div class="container">
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-intro">
+            <div class="eyebrow">Patient records</div>
+            <h1>Every patient, one clear file.</h1>
+            <p>Register new patients, keep emergency contacts current, and pull up a record the moment you need it.</p>
+        </div>
+
+        <div class="id-card">
+            <div class="id-top">
+                <div class="id-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.35-9.5-8.5C.7 8.9 2.4 5 6 5c2 0 3.3 1 4 2 .7-1 2-2 4-2 3.6 0 5.3 3.9 3.5 7.5C19 16.65 12 21 12 21z"/></svg>
+                    Patient ID
+                </div>
+                <div class="id-num" id="idCardNum">—</div>
+            </div>
+            <div class="id-body" id="idCardBody">
+                <div class="id-empty">Loading the most recent patient…</div>
+            </div>
+            <div class="id-strip" id="idCardStrip"></div>
+        </div>
+
+    </section>
+
+    <div class="stat-row">
+        <div class="stat"><div class="num" id="statTotal">—</div><div class="lbl">Patients on record</div></div>
+        <div class="stat"><div class="num" id="statGroups">—</div><div class="lbl">Blood groups on file</div></div>
+        <div class="stat"><div class="num" id="statCommon">—</div><div class="lbl">Most common group</div></div>
+        <div class="stat"><div class="num" id="statMissing">—</div><div class="lbl">Missing emergency contact</div></div>
+    </div>
+
+    <!-- ================= ROSTER ================= -->
+
+    <div class="section-head">
+        <h3>Patient roster</h3>
+        <p>Everyone currently on file</p>
+    </div>
+
+    <div class="roster-grid" id="rosterGrid">
+        <div class="roster-empty">Loading patients…</div>
+    </div>
+
+    <!-- ================= ACTIONS ================= -->
+
+    <div class="section-head">
+        <h3>Manage patients</h3>
+        <p>Pick one action to get started</p>
+    </div>
+
+    <div class="action-grid">
+
+        <div class="action-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+            <h4>Add patient</h4>
+            <p>Register a new patient with blood group and emergency contact.</p>
+            <button onclick="openPanel('addPanel')">Add patient</button>
+        </div>
+
+        <div class="action-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+            <h4>View all</h4>
+            <p>Load the full list of patients currently on record.</p>
+            <button onclick="openPanel('allPanel')">Get all</button>
+        </div>
+
+        <div class="action-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+            <h4>Find by ID</h4>
+            <p>Look up one patient's file using their record ID.</p>
+            <button onclick="openPanel('idPanel')">Get by ID</button>
+        </div>
+
+        <div class="action-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div>
+            <h4>Update patient</h4>
+            <p>Replace the full details of an existing patient record.</p>
+            <button onclick="openPanel('updatePanel')">Update</button>
+        </div>
+
+        <div class="action-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h4>Patch contact</h4>
+            <p>Quickly update just the emergency contact on file.</p>
+            <button onclick="openPanel('patchPanel')">Patch</button>
+        </div>
+
+        <div class="action-card danger">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0l-1 14a2 2 0 01-2 2H7a2 2 0 01-2-2L4 6"/></svg></div>
+            <h4>Delete patient</h4>
+            <p>Permanently remove a patient from the record.</p>
+            <button onclick="openPanel('deletePanel')">Delete</button>
+        </div>
+
+    </div>
+
+    <!-- ================= PANELS ================= -->
+
+    <div class="panel" id="addPanel">
+        <div class="panel-head"><h3>Add patient</h3><button class="close-panel" onclick="closePanel('addPanel')">✕</button></div>
+        <div class="form-grid">
+            <div class="form-group"><label>Full name</label><input type="text" id="fullname"></div>
+            <div class="form-group"><label>Blood group</label><input type="text" id="bloodgroup"></div>
+            <div class="form-group"><label>Emergency contact</label><input type="text" id="emergencycontact"></div>
+        </div>
+        <button class="submit-btn" onclick="addPatient()">Save patient</button>
+        <div class="response" id="addResponse"></div>
+    </div>
+
+    <div class="panel" id="allPanel">
+        <div class="panel-head"><h3>All patients</h3><button class="close-panel" onclick="closePanel('allPanel')">✕</button></div>
+        <button class="submit-btn" onclick="getPatients()">Load patients</button>
+        <div class="response" id="allResponse"></div>
+    </div>
+
+    <div class="panel" id="idPanel">
+        <div class="panel-head"><h3>Get patient by ID</h3><button class="close-panel" onclick="closePanel('idPanel')">✕</button></div>
+        <div class="form-group" style="margin-bottom:16px;"><label>Patient ID</label><input type="number" id="searchId"></div>
+        <button class="submit-btn" onclick="getPatientById()">Search</button>
+        <div class="response" id="idResponse"></div>
+    </div>
+
+    <div class="panel" id="updatePanel">
+        <div class="panel-head"><h3>Update patient</h3><button class="close-panel" onclick="closePanel('updatePanel')">✕</button></div>
+        <div class="form-grid">
+            <div class="form-group"><label>Patient ID</label><input type="number" id="updateId"></div>
+            <div class="form-group"><label>Full name</label><input type="text" id="updateFullname"></div>
+            <div class="form-group"><label>Blood group</label><input type="text" id="updateBloodgroup"></div>
+            <div class="form-group"><label>Emergency contact</label><input type="text" id="updateEmergencycontact"></div>
+        </div>
+        <button class="submit-btn" onclick="updatePatient()">Update patient</button>
+        <div class="response" id="updateResponse"></div>
+    </div>
+
+    <div class="panel" id="patchPanel">
+        <div class="panel-head"><h3>Patch patient</h3><button class="close-panel" onclick="closePanel('patchPanel')">✕</button></div>
+        <div class="form-grid">
+            <div class="form-group"><label>Patient ID</label><input type="number" id="patchId"></div>
+            <div class="form-group"><label>Emergency contact</label><input type="text" id="patchEmergencycontact"></div>
+        </div>
+        <button class="submit-btn" onclick="patchPatient()">Patch patient</button>
+        <div class="response" id="patchResponse"></div>
+    </div>
+
+    <div class="panel" id="deletePanel">
+        <div class="panel-head"><h3>Delete patient</h3><button class="close-panel" onclick="closePanel('deletePanel')">✕</button></div>
+        <div class="form-group" style="margin-bottom:16px;"><label>Patient ID</label><input type="number" id="deleteId"></div>
+        <button class="submit-btn danger" onclick="deletePatient()">Delete patient</button>
+        <div class="response" id="deleteResponse"></div>
+    </div>
+
+</div>
+
+<script>
+
+const API="https://fullstackcarelinkbackend.onrender.com/pat";
+const token=localStorage.getItem("jwt_token");
+
+if(!token){
+    alert("Please login first");
+    window.location.href="../login.html";
+}
+
+function logout(){
+    localStorage.removeItem("jwt_token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("role");
+    window.location.href="../login.html";
+}
+
+function goDashboard(){
+    window.location.href="../dashboard/dashboard.html";
+}
+
+function openPanel(id){
+
+    document.querySelectorAll(".panel").forEach(panel=>{
+        panel.classList.remove("active");
+    });
+
+    const target=document.getElementById(id);
+    target.classList.add("active");
+    target.scrollIntoView({behavior:"smooth",block:"start"});
+
+}
+
+function closePanel(id){
+    document.getElementById(id).classList.remove("active");
+}
+
+function showResponse(id,msg){
+
+    const box=document.getElementById(id);
+    box.style.display="block";
+    box.innerHTML=msg;
+
+}
+
+/* avatar image, seeded per patient so it stays consistent */
+
+function patientAvatar(seed){
+    return "https://api.dicebear.com/7.x/personas/svg?seed="+encodeURIComponent("pat-"+seed)+"&backgroundColor=e4f2ec,f8e4e6,dceae3";
+}
+
+/* =======================
+   OVERVIEW / ROSTER DATA
+======================= */
+
+async function loadOverview(){
+
+    try{
+
+        const response=await fetch(API+"/getpat",{
+            headers:{ "Authorization":"Bearer "+token }
+        });
+
+        const data=await response.json();
+
+        if(!Array.isArray(data) || data.length===0){
+
+            document.getElementById("idCardBody").innerHTML="<div class='id-empty'>No patients on file yet. Add one to get started.</div>";
+            document.getElementById("idCardNum").textContent="—";
+            document.getElementById("idCardStrip").textContent="";
+            document.getElementById("rosterGrid").innerHTML="<div class='roster-empty'>No patients on file yet.</div>";
+            document.getElementById("statTotal").textContent="0";
+            document.getElementById("statGroups").textContent="0";
+            document.getElementById("statCommon").textContent="—";
+            document.getElementById("statMissing").textContent="0";
+            return;
+
+        }
+
+        const groupCounts={};
+        let missing=0;
+
+        data.forEach(p=>{
+
+            const g=(p.bloodgroup||"Unknown").trim()||"Unknown";
+            groupCounts[g]=(groupCounts[g]||0)+1;
+
+            if(!p.emergencycontact || p.emergencycontact.trim()===""){
+                missing++;
+            }
+
+        });
+
+        let commonGroup="—", commonCount=0;
+
+        Object.keys(groupCounts).forEach(g=>{
+            if(groupCounts[g]>commonCount){
+                commonGroup=g;
+                commonCount=groupCounts[g];
+            }
+        });
+
+        document.getElementById("statTotal").textContent=data.length;
+        document.getElementById("statGroups").textContent=Object.keys(groupCounts).length;
+        document.getElementById("statCommon").textContent=commonGroup;
+        document.getElementById("statMissing").textContent=missing;
+
+        /* id card - most recently added patient (last in list) */
+
+        const recent=data[data.length-1];
+
+        document.getElementById("idCardNum").textContent="#"+recent.id;
+
+        document.getElementById("idCardBody").innerHTML=
+            "<img src='"+patientAvatar(recent.id||recent.fullname)+"' alt=''>"+
+            "<div>"+
+                "<div class='id-name'>"+(recent.fullname||"Unnamed patient")+"</div>"+
+                "<div class='id-contact'>Emergency: "+(recent.emergencycontact||"Not on file")+"</div>"+
+                "<div class='blood-badge'>"+(recent.bloodgroup||"Unknown")+"</div>"+
+            "</div>";
+
+        document.getElementById("idCardStrip").textContent="Most recently added patient";
+
+        /* roster grid */
+
+        let html="";
+
+        data.forEach(p=>{
+
+            html+="<div class='patient-card'>"+
+                "<div class='pc-top'>"+
+                    "<img src='"+patientAvatar(p.id||p.fullname)+"' alt=''>"+
+                    "<div>"+
+                        "<div class='pc-name'>"+(p.fullname||"Unnamed")+"</div>"+
+                        "<div class='pc-id'>ID "+p.id+"</div>"+
+                    "</div>"+
+                "</div>"+
+                "<span class='blood-badge'>"+(p.bloodgroup||"Unknown")+"</span>"+
+                "<div class='pc-meta'>"+
+                    "<span class='pc-contact'>Contact <b>"+(p.emergencycontact||"—")+"</b></span>"+
+                "</div>"+
+            "</div>";
+
+        });
+
+        document.getElementById("rosterGrid").innerHTML=html;
+
+    }catch(e){
+
+        document.getElementById("idCardBody").innerHTML="<div class='id-empty'>Couldn't reach the server.</div>";
+        document.getElementById("rosterGrid").innerHTML="<div class='roster-empty'>Couldn't reach the server.</div>";
+
+    }
+
+}
+
+loadOverview();
+
+/* =======================
+   ADD PATIENT
+======================= */
+
+async function addPatient(){
+
+    const body={
+        fullname:document.getElementById("fullname").value,
+        bloodgroup:document.getElementById("bloodgroup").value,
+        emergencycontact:document.getElementById("emergencycontact").value
+    };
+
+    try{
+
+        const response=await fetch(API+"/postpat",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json",
+                "Authorization":"Bearer "+token
+            },
+            body:JSON.stringify(body)
+        });
+
+        const data=await response.json();
+
+        showResponse("addResponse","<h3>Patient added successfully</h3><pre>"+JSON.stringify(data,null,2)+"</pre>");
+        loadOverview();
+
+    }catch(e){
+
+        showResponse("addResponse","Server error");
+
+    }
+
+}
+
+/* =======================
+   GET ALL PATIENTS
+======================= */
+
+async function getPatients(){
+
+    try{
+
+        const response=await fetch(API+"/getpat",{
+            headers:{ "Authorization":"Bearer "+token }
+        });
+
+        const data=await response.json();
+
+        let html="<table><tr><th>ID</th><th>Full Name</th><th>Blood Group</th><th>Emergency Contact</th></tr>";
+
+        data.forEach(patient=>{
+            html+="<tr>"+
+                "<td>"+patient.id+"</td>"+
+                "<td>"+patient.fullname+"</td>"+
+                "<td>"+patient.bloodgroup+"</td>"+
+                "<td>"+patient.emergencycontact+"</td>"+
+            "</tr>";
+        });
+
+        html+="</table>";
+
+        showResponse("allResponse",html);
+
+    }catch(e){
+
+        showResponse("allResponse","access deneid");
+
+    }
+
+}
+
+/* =======================
+   GET PATIENT BY ID
+======================= */
+
+async function getPatientById(){
+
+    const id=document.getElementById("searchId").value;
+
+    try{
+
+        const response=await fetch(API+"/getpat/"+id,{
+            headers:{ "Authorization":"Bearer "+token }
+        });
+
+        const patient=await response.json();
+
+        showResponse("idResponse","<pre>"+JSON.stringify(patient,null,2)+"</pre>");
+
+    }catch(e){
+
+        showResponse("idResponse","Patient not found");
+
+    }
+
+}
+
+/* =======================
+   UPDATE PATIENT
+======================= */
+
+async function updatePatient(){
+
+    const id=document.getElementById("updateId").value;
+
+    const body={
+        fullname:document.getElementById("updateFullname").value,
+        bloodgroup:document.getElementById("updateBloodgroup").value,
+        emergencycontact:document.getElementById("updateEmergencycontact").value
+    };
+
+    try{
+
+        const response=await fetch(API+"/update/"+id,{
+            method:"PUT",
+            headers:{
+                "Content-Type":"application/json",
+                "Authorization":"Bearer "+token
+            },
+            body:JSON.stringify(body)
+        });
+
+        const data=await response.json();
+
+        showResponse("updateResponse","<h3>Patient updated successfully</h3><pre>"+JSON.stringify(data,null,2)+"</pre>");
+        loadOverview();
+
+    }catch(e){
+
+        showResponse("updateResponse","Update failed");
+
+    }
+
+}
+
+/* =======================
+   PATCH PATIENT
+======================= */
+
+async function patchPatient(){
+
+    const id=document.getElementById("patchId").value;
+
+    const body={
+        emergencycontact:document.getElementById("patchEmergencycontact").value
+    };
+
+    try{
+
+        const response=await fetch(API+"/patch/"+id,{
+            method:"PATCH",
+            headers:{
+                "Content-Type":"application/json",
+                "Authorization":"Bearer "+token
+            },
+            body:JSON.stringify(body)
+        });
+
+        const data=await response.json();
+
+        showResponse("patchResponse","<h3>Patient patched successfully</h3><pre>"+JSON.stringify(data,null,2)+"</pre>");
+        loadOverview();
+
+    }catch(e){
+
+        showResponse("patchResponse","Patch failed");
+
+    }
+
+}
+
+/* =======================
+   DELETE PATIENT
+======================= */
+
+async function deletePatient(){
+
+    const id=document.getElementById("deleteId").value;
+
+    if(!confirm("Delete Patient "+id+" ?")){
+        return;
+    }
+
+    try{
+
+        const response=await fetch(API+"/delete/"+id,{
+            method:"DELETE",
+            headers:{ "Authorization":"Bearer "+token }
+        });
+
+        const text=await response.text();
+
+        showResponse("deleteResponse","<h3>"+text+"</h3>");
+        loadOverview();
+
+    }catch(e){
+
+        showResponse("deleteResponse","Delete failed");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareLink | Doctor Management</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --ink:#132A26;
+  --paper:#EFF5F0;
+  --paper-dim:#E4EDE5;
+  --pine:#1F5C4E;
+  --pine-dark:#123B31;
+  --gold:#D9A441;
+  --coral:#E2665A;
+  --line: rgba(19,42,38,.14);
+  --card-shadow: 0 20px 45px rgba(18,45,38,.16);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  font-family:"Inter",sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  overflow-x:hidden;
+}
+
+h1,h2,h3{ font-family:"Fraunces",serif; font-weight:600; }
+
+a{ text-decoration:none; color:inherit; }
+
+/* ---------- HEADER ---------- */
+
+header{
+  background:var(--pine-dark);
+  color:white;
+  padding:18px 48px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:50;
+  box-shadow:0 5px 20px rgba(0,0,0,.25);
+}
+
+.logo{
+  font-family:"Fraunces",serif;
+  font-size:26px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  letter-spacing:.2px;
+}
+
+.logo i{ color:var(--coral); }
+
+nav.main-nav{
+  display:flex;
+  gap:36px;
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:.3px;
+}
+
+nav.main-nav a{
+  opacity:.8;
+  transition:.25s;
+  padding-bottom:4px;
+  border-bottom:2px solid transparent;
+}
+
+nav.main-nav a:hover{ opacity:1; border-color:var(--gold); }
+
+.header-right{ display:flex; align-items:center; gap:20px; }
+
+.logout{
+  padding:10px 22px;
+  border:none;
+  border-radius:30px;
+  background:var(--gold);
+  color:var(--pine-dark);
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.logout:hover{ background:#c78f31; transform:translateY(-1px); }
+
+/* ---------- HERO ---------- */
+
+.hero{
+  background:
+    linear-gradient(120deg, rgba(18,59,49,.94), rgba(18,59,49,.72)),
+    url("https://images.unsplash.com/photo-1622253692010-333f2809f2e0?auto=format&fit=crop&w=1600&q=80");
+  background-size:cover;
+  background-position:center;
+  padding:80px 48px 130px;
+}
+
+.hero-inner{
+  max-width:1240px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:50px;
+}
+
+.left{ width:54%; color:white; }
+
+.eyebrow{
+  display:inline-block;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--gold);
+  border:1px solid rgba(217,164,65,.5);
+  padding:6px 14px;
+  border-radius:30px;
+  margin-bottom:22px;
+}
+
+.left h1{
+  font-size:48px;
+  line-height:1.15;
+  margin-bottom:22px;
+}
+
+.left h1 em{ font-style:italic; color:var(--gold); }
+
+.left p{
+  font-size:17px;
+  line-height:1.8;
+  color:rgba(255,255,255,.88);
+  max-width:520px;
+}
+
+.right{ width:38%; }
+
+.card{
+  background:white;
+  border-radius:20px;
+  padding:32px;
+  box-shadow:var(--card-shadow);
+}
+
+.card h2{
+  text-align:center;
+  color:var(--pine);
+  margin-bottom:18px;
+  font-size:22px;
+}
+
+.option{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:16px;
+  margin:12px 0;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.25s;
+  background:var(--paper);
+  border:1px solid transparent;
+}
+
+.option:hover{
+  background:var(--pine);
+  color:white;
+  transform:translateY(-3px);
+  border-color:var(--pine-dark);
+}
+
+.option i{ font-size:26px; width:44px; color:var(--pine); }
+.option:hover i{ color:var(--gold); }
+.option h3{ font-size:16px; margin-bottom:3px; }
+.option p{ font-size:13px; opacity:.85; }
+
+/* ---------- SPECIALTY BAND (signature element) ---------- */
+/* A departmental "roster strip" instead of the account page's heartbeat line —
+   a row of specialization badges that drift past like a rotating clinic roster. */
+
+.specialty-band{
+  max-width:1240px;
+  margin:-64px auto 0;
+  padding:0 48px 10px;
+  position:relative;
+  z-index:5;
+}
+
+.specialty-card{
+  background:var(--pine-dark);
+  border-radius:20px;
+  padding:26px 0 26px;
+  box-shadow:var(--card-shadow);
+  position:relative;
+  overflow:hidden;
+}
+
+.specialty-track{
+  display:flex;
+  width:max-content;
+  gap:14px;
+  padding:0 40px;
+  animation:driftLeft 32s linear infinite;
+}
+
+.specialty-card:hover .specialty-track{ animation-play-state:paused; }
+
+.badge{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);
+  color:white;
+  padding:12px 20px;
+  border-radius:999px;
+  white-space:nowrap;
+  font-size:14px;
+  font-weight:500;
+}
+
+.badge i{ color:var(--gold); font-size:15px; }
+
+@keyframes driftLeft{
+  from{ transform:translateX(0); }
+  to{ transform:translateX(-50%); }
+}
+
+.specialty-stats{
+  max-width:1240px;
+  margin:0 auto;
+  padding:26px 48px 0;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+.vital{ color:var(--pine-dark); text-align:left; }
+
+.vital .num{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:30px;
+  font-weight:600;
+  color:var(--pine);
+}
+
+.vital .label{
+  font-size:12.5px;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  color:#5c716b;
+  margin-top:4px;
+}
+
+/* ---------- SECTIONS ---------- */
+
+section.block{
+  max-width:1240px;
+  margin:0 auto;
+  padding:90px 48px 20px;
+}
+
+.section-head{ max-width:640px; margin-bottom:46px; }
+
+.section-head .eyebrow{
+  color:var(--pine);
+  border-color:rgba(31,92,78,.35);
+}
+
+.section-head h2{ font-size:34px; color:var(--pine-dark); margin-top:14px; }
+.section-head p{ font-size:15.5px; color:#3c534d; margin-top:12px; line-height:1.7; }
+
+/* Benefits */
+
+.benefit-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+}
+
+.benefit{
+  background:white;
+  border-radius:16px;
+  padding:28px 24px;
+  border:1px solid var(--line);
+  transition:.3s;
+}
+
+.benefit:hover{ transform:translateY(-6px); box-shadow:var(--card-shadow); }
+
+.benefit .icon{
+  width:48px; height:48px;
+  border-radius:12px;
+  background:var(--paper-dim);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--pine);
+  font-size:20px;
+  margin-bottom:18px;
+}
+
+.benefit h3{ font-size:17px; margin-bottom:8px; color:var(--pine-dark); }
+.benefit p{ font-size:14px; line-height:1.6; color:#3c534d; }
+
+/* Roster gallery */
+
+.roster{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:18px;
+  margin-top:44px;
+}
+
+.roster figure{
+  position:relative;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 8px 20px rgba(18,45,38,.12);
+}
+
+.roster figure:first-child{ grid-row:span 2; }
+
+.roster img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.roster figcaption{
+  position:absolute;
+  left:0; right:0; bottom:0;
+  padding:18px 20px;
+  background:linear-gradient(to top, rgba(18,59,49,.88), transparent);
+  color:white;
+  font-size:13.5px;
+  font-weight:500;
+  letter-spacing:.2px;
+}
+
+/* Feedback / testimonials */
+
+.feedback-wrap{ position:relative; }
+
+.feedback-scroll{
+  display:flex;
+  gap:22px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding:6px 6px 26px;
+  scrollbar-width:none;
+}
+
+.feedback-scroll::-webkit-scrollbar{ display:none; }
+
+.testimonial{
+  min-width:340px;
+  scroll-snap-align:start;
+  background:white;
+  border-radius:18px;
+  padding:28px;
+  border:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.stars{ color:var(--gold); font-size:14px; letter-spacing:2px; }
+
+.testimonial p.quote{
+  font-size:15px;
+  line-height:1.7;
+  color:var(--ink);
+  flex-grow:1;
+}
+
+.person{ display:flex; align-items:center; gap:12px; }
+
+.avatar{
+  width:44px; height:44px;
+  border-radius:50%;
+  background:var(--pine);
+  color:white;
+  display:flex; align-items:center; justify-content:center;
+  font-family:"Fraunces",serif;
+  font-weight:600;
+  font-size:16px;
+}
+
+.person .name{ font-weight:600; font-size:14px; }
+.person .role{ font-size:12.5px; color:#5c716b; }
+
+.scroll-controls{
+  display:flex; gap:10px; justify-content:flex-end; margin-top:-6px;
+}
+
+.scroll-controls button{
+  width:38px; height:38px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:white;
+  color:var(--pine-dark);
+  cursor:pointer;
+  transition:.25s;
+}
+
+.scroll-controls button:hover{ background:var(--pine); color:white; }
+
+/* CTA strip */
+
+.cta-strip{
+  max-width:1240px;
+  margin:70px auto 0;
+  padding:0 48px 90px;
+}
+
+.cta-inner{
+  background:var(--pine);
+  border-radius:22px;
+  padding:46px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:white;
+  gap:30px;
+}
+
+.cta-inner h3{ font-size:24px; margin-bottom:8px; }
+.cta-inner p{ font-size:14.5px; color:rgba(255,255,255,.85); }
+
+.cta-btn{
+  background:var(--gold);
+  color:var(--pine-dark);
+  border:none;
+  padding:14px 28px;
+  border-radius:30px;
+  font-weight:700;
+  font-size:14.5px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:.25s;
+}
+
+.cta-btn:hover{ background:white; }
+
+footer{
+  text-align:center;
+  color:#3c534d;
+  padding:26px;
+  font-size:13px;
+  background:var(--paper-dim);
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width:980px){
+  .hero-inner{ flex-direction:column; }
+  .left, .right{ width:100%; }
+  .left h1{ font-size:36px; }
+  .specialty-stats{ grid-template-columns:repeat(2,1fr); }
+  .benefit-grid{ grid-template-columns:repeat(2,1fr); }
+  .roster{ grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+  .roster figure:first-child{ grid-row:auto; grid-column:span 2; height:260px; }
+  .roster figure{ height:200px; }
+  .cta-inner{ flex-direction:column; text-align:center; }
+}
+
+@media (max-width:600px){
+  header{ padding:16px 20px; }
+  nav.main-nav{ display:none; }
+  .hero{ padding:50px 20px 100px; }
+  section.block{ padding:60px 20px 10px; }
+  .specialty-band{ padding:0 20px; }
+  .specialty-stats{ padding:26px 20px 0; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .benefit-grid{ grid-template-columns:1fr; }
+  .roster{ grid-template-columns:1fr; }
+  .roster figure:first-child{ grid-column:auto; height:220px; }
+  .vital .num{ font-size:24px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .specialty-track{ animation:none; }
+  .benefit, .option{ transition:none; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo"><i class="fa-solid fa-heart-pulse"></i>CareLink</div>
+  <nav class="main-nav">
+    <a href="#departments">Departments</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#feedback">Feedback</a>
+    <a href="../dashboard/dashboard.html">Main Dashboard</a>
+  </nav>
+  <div class="header-right">
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="left">
+      <span class="eyebrow">Doctor Management Module</span>
+      <h1>Every physician, <em>perfectly on record.</em></h1>
+      <p>
+        Add, update, and retire doctor profiles without juggling spreadsheets.
+        Specializations, consultation fees, and availability stay linked to
+        the right department automatically, and every change is logged
+        the moment it happens.
+      </p>
+    </div>
+    <div class="right">
+      <div class="card" id="departments">
+        <h2><i class="fa-solid fa-user-doctor"></i> Doctor Operations</h2>
+        <div class="option" onclick="openCrud()">
+          <i class="fa-solid fa-stethoscope"></i>
+          <div>
+            <h3>Doctor CRUD</h3>
+            <p>Create, read, update and remove doctor profiles</p>
+          </div>
+        </div>
+        <div class="option" onclick="window.location.href='../dashboard/dashboard.html'">
+          <i class="fa-solid fa-house"></i>
+          <div>
+            <h3>Main Dashboard</h3>
+            <p>Return to the CareLink overview</p>
+          </div>
+        </div>
+        <div class="option">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div>
+            <h3>Secure Management</h3>
+            <p>JWT protected operations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="specialty-band">
+  <div class="specialty-card">
+    <div class="specialty-track">
+      <div class="badge"><i class="fa-solid fa-heart-pulse"></i>Cardiology</div>
+      <div class="badge"><i class="fa-solid fa-brain"></i>Neurology</div>
+      <div class="badge"><i class="fa-solid fa-child-reaching"></i>Pediatrics</div>
+      <div class="badge"><i class="fa-solid fa-bone"></i>Orthopedics</div>
+      <div class="badge"><i class="fa-solid fa-hand-dots"></i>Dermatology</div>
+      <div class="badge"><i class="fa-solid fa-tooth"></i>Dental Care</div>
+      <div class="badge"><i class="fa-solid fa-eye"></i>Ophthalmology</div>
+      <div class="badge"><i class="fa-solid fa-lungs"></i>Pulmonology</div>
+      <div class="badge"><i class="fa-solid fa-venus"></i>Gynecology</div>
+      <div class="badge"><i class="fa-solid fa-kit-medical"></i>General Medicine</div>
+      <!-- duplicated for seamless loop -->
+      <div class="badge"><i class="fa-solid fa-heart-pulse"></i>Cardiology</div>
+      <div class="badge"><i class="fa-solid fa-brain"></i>Neurology</div>
+      <div class="badge"><i class="fa-solid fa-child-reaching"></i>Pediatrics</div>
+      <div class="badge"><i class="fa-solid fa-bone"></i>Orthopedics</div>
+      <div class="badge"><i class="fa-solid fa-hand-dots"></i>Dermatology</div>
+      <div class="badge"><i class="fa-solid fa-tooth"></i>Dental Care</div>
+      <div class="badge"><i class="fa-solid fa-eye"></i>Ophthalmology</div>
+      <div class="badge"><i class="fa-solid fa-lungs"></i>Pulmonology</div>
+      <div class="badge"><i class="fa-solid fa-venus"></i>Gynecology</div>
+      <div class="badge"><i class="fa-solid fa-kit-medical"></i>General Medicine</div>
+    </div>
+  </div>
+  <div class="specialty-stats">
+    <div class="vital">
+      <div class="num">340+</div>
+      <div class="label">Doctors on record</div>
+    </div>
+    <div class="vital">
+      <div class="num">18</div>
+      <div class="label">Specializations covered</div>
+    </div>
+    <div class="vital">
+      <div class="num">72s</div>
+      <div class="label">Avg. profile setup time</div>
+    </div>
+    <div class="vital">
+      <div class="num">4.7/5</div>
+      <div class="label">Admin satisfaction</div>
+    </div>
+  </div>
+</div>
+
+<section class="block" id="benefits">
+  <div class="section-head">
+    <span class="eyebrow">Why this module earns its place</span>
+    <h2>Built for the way clinics actually staff themselves</h2>
+    <p>
+      Department heads and front-desk schedulers told us what they needed most:
+      accurate specializations, fees that stay current, and availability that
+      never falls out of sync with the appointment calendar.
+    </p>
+  </div>
+  <div class="benefit-grid">
+    <div class="benefit">
+      <div class="icon"><i class="fa-solid fa-user-doctor"></i></div>
+      <h3>Complete profiles</h3>
+      <p>Qualification, experience, and department live in one record, so nothing is scattered across old files.</p>
+    </div>
+    <div class="benefit">
+      <div class="icon"><i class="fa-solid fa-sitemap"></i></div>
+      <h3>Specialty mapping</h3>
+      <p>Every doctor is tagged to a real specialization, keeping patient searches and referrals accurate.</p>
+    </div>
+    <div class="benefit">
+      <div class="icon"><i class="fa-solid fa-sack-dollar"></i></div>
+      <h3>Fee management</h3>
+      <p>Update consultation charges in one place and billing reflects the change immediately.</p>
+    </div>
+    <div class="benefit">
+      <div class="icon"><i class="fa-solid fa-calendar-check"></i></div>
+      <h3>Live availability</h3>
+      <p>Slots stay linked to each doctor's real schedule, so patients never book a shift that isn't there.</p>
+    </div>
+  </div>
+
+  <div class="roster">
+    <figure>
+      <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=1000&q=80" alt="Physician reviewing patient chart">
+      <figcaption>Profiles that hold the full clinical picture</figcaption>
+    </figure>
+    <figure>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5A_cQ9IEjkcPyF5gF6uWaNxteIMSmwDRtMabT44K3cg&s" alt="Doctor consulting with a colleague">
+      <figcaption>Departments, kept in sync</figcaption>
+    </figure>
+    <figure>
+      <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=700&q=80" alt="Surgeon preparing for a procedure">
+      <figcaption>Specializations, correctly tagged</figcaption>
+    </figure>
+    <figure>
+      <img src="https://images.unsplash.com/photo-1550831107-1553da8c8464?auto=format&fit=crop&w=700&q=80" alt="Doctor checking an appointment schedule on a tablet">
+      <figcaption>Availability, always current</figcaption>
+    </figure>
+    <figure>
+      <img src="https://images.unsplash.com/photo-1622902046580-2b47f47f5471?auto=format&fit=crop&w=700&q=80" alt="Pediatrician examining a young patient">
+      <figcaption>Every specialty, one directory</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="feedback">
+  <div class="section-head">
+    <span class="eyebrow">From the people who use it daily</span>
+    <h2>What department heads are saying</h2>
+    <p>Feedback pulled from quarterly check-ins with department heads, clinic administrators, and scheduling staff across our partner sites.</p>
+  </div>
+
+  <div class="feedback-wrap">
+    <div class="feedback-scroll" id="feedbackScroll">
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Adding a new consultant used to mean three separate forms. Now I set their specialization and fee once, and scheduling picks it up instantly.</p>
+        <div class="person">
+          <div class="avatar">NV</div>
+          <div>
+            <div class="name">Nikhil Varma</div>
+            <div class="role">Head of Cardiology, Sunrise Family Clinic</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Consultation fee updates used to lag behind billing by days. Now the change is live the moment I save it, no follow-up email required.</p>
+        <div class="person">
+          <div class="avatar">LG</div>
+          <div>
+            <div class="name">Leena George</div>
+            <div class="role">Finance & Billing Lead, Apollo Wellness Group</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★☆</div>
+        <p class="quote">Patients search by specialization and actually get the right doctor now. The tagging finally matches how our departments are structured.</p>
+        <div class="person">
+          <div class="avatar">MI</div>
+          <div>
+            <div class="name">Maya Iyer</div>
+            <div class="role">Front Desk Supervisor, Meridian Health Center</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="quote">When a doctor's availability changes, it used to take a call to three departments. Now one update and the calendar just reflects it.</p>
+        <div class="person">
+          <div class="avatar">DK</div>
+          <div>
+            <div class="name">Dev Kapoor</div>
+            <div class="role">Scheduling Coordinator, CareFirst Diagnostics</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="quote">I oversee doctor records across four branches, and this is the first system where the specialization data is actually trustworthy.</p>
+        <div class="person">
+          <div class="avatar">RS</div>
+          <div>
+            <div class="name">Ritu Sharma</div>
+            <div class="role">Regional Medical Director, CareLink Partner Network</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="scroll-controls">
+      <button onclick="scrollFeedback(-1)" aria-label="Previous feedback"><i class="fa-solid fa-chevron-left"></i></button>
+      <button onclick="scrollFeedback(1)" aria-label="Next feedback"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<div class="cta-strip">
+  <div class="cta-inner">
+    <div>
+      <h3>Ready to manage the next doctor?</h3>
+      <p>Jump straight into create, update, or remove — every action is logged automatically.</p>
+    </div>
+    <button class="cta-btn" onclick="openCrud()">Open Doctor Management</button>
+  </div>
+</div>
+
+<footer>
+  © 2026 CareLink Healthcare Management System
+</footer>
+
+<script>
+
+function openCrud(){
+  window.location.href = "doctor.html";
+}
+
+function logout(){
+  localStorage.removeItem("jwt_token");
+  localStorage.removeItem("user");
+  localStorage.removeItem("role");
+  window.location.href = "../login.html";
+}
+
+function scrollFeedback(direction){
+  const el = document.getElementById('feedbackScroll');
+  el.scrollBy({ left: direction * 360, behavior: 'smooth' });
+}
+
+</script>
+
+</body>
+</html>

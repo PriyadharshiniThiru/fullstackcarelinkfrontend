@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareLink | Account Management</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --ink:#132A26;
+  --paper:#EFF5F0;
+  --paper-dim:#E4EDE5;
+  --pine:#1F5C4E;
+  --pine-dark:#123B31;
+  --gold:#D9A441;
+  --coral:#E2665A;
+  --line: rgba(19,42,38,.14);
+  --card-shadow: 0 20px 45px rgba(18,45,38,.16);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  font-family:"Inter",sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  overflow-x:hidden;
+}
+
+h1,h2,h3{ font-family:"Fraunces",serif; font-weight:600; }
+
+a{ text-decoration:none; color:inherit; }
+
+/* ---------- HEADER ---------- */
+
+header{
+  background:var(--pine-dark);
+  color:white;
+  padding:18px 48px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:50;
+  box-shadow:0 5px 20px rgba(0,0,0,.25);
+}
+
+.logo{
+  font-family:"Fraunces",serif;
+  font-size:26px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  letter-spacing:.2px;
+}
+
+.logo i{ color:var(--coral); }
+
+nav.main-nav{
+  display:flex;
+  gap:36px;
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:.3px;
+}
+
+nav.main-nav a{
+  opacity:.8;
+  transition:.25s;
+  padding-bottom:4px;
+  border-bottom:2px solid transparent;
+}
+
+nav.main-nav a:hover{ opacity:1; border-color:var(--gold); }
+
+.header-right{ display:flex; align-items:center; gap:20px; }
+
+.logout{
+  padding:10px 22px;
+  border:none;
+  border-radius:30px;
+  background:var(--gold);
+  color:var(--pine-dark);
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.logout:hover{ background:#c78f31; transform:translateY(-1px); }
+
+/* ---------- HERO ---------- */
+
+.hero{
+  background:
+    linear-gradient(120deg, rgba(18,59,49,.94), rgba(18,59,49,.72)),
+    url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=80");
+  background-size:cover;
+  background-position:center;
+  padding:80px 48px 110px;
+}
+
+.hero-inner{
+  max-width:1240px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:50px;
+}
+
+.left{ width:54%; color:white; }
+
+.eyebrow{
+  display:inline-block;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--gold);
+  border:1px solid rgba(217,164,65,.5);
+  padding:6px 14px;
+  border-radius:30px;
+  margin-bottom:22px;
+}
+
+.left h1{
+  font-size:48px;
+  line-height:1.15;
+  margin-bottom:22px;
+}
+
+.left h1 em{ font-style:italic; color:var(--gold); }
+
+.left p{
+  font-size:17px;
+  line-height:1.8;
+  color:rgba(255,255,255,.88);
+  max-width:520px;
+}
+
+.right{ width:38%; }
+
+.card{
+  background:white;
+  border-radius:20px;
+  padding:32px;
+  box-shadow:var(--card-shadow);
+}
+
+.card h2{
+  text-align:center;
+  color:var(--pine);
+  margin-bottom:18px;
+  font-size:22px;
+}
+
+.option{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:16px;
+  margin:12px 0;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.25s;
+  background:var(--paper);
+  border:1px solid transparent;
+}
+
+.option:hover{
+  background:var(--pine);
+  color:white;
+  transform:translateY(-3px);
+  border-color:var(--pine-dark);
+}
+
+.option i{ font-size:26px; width:44px; color:var(--pine); }
+.option:hover i{ color:var(--gold); }
+.option h3{ font-size:16px; margin-bottom:3px; }
+.option p{ font-size:13px; opacity:.85; }
+
+/* ---------- VITALS STRIP (signature element) ---------- */
+
+.vitals{
+  max-width:1240px;
+  margin:-58px auto 0;
+  padding:0 48px 10px;
+  position:relative;
+  z-index:5;
+}
+
+.vitals-card{
+  background:var(--pine-dark);
+  border-radius:20px;
+  padding:28px 40px 18px;
+  box-shadow:var(--card-shadow);
+  position:relative;
+  overflow:hidden;
+}
+
+.vitals-line{ width:100%; height:56px; display:block; }
+.vitals-line path{
+  fill:none;
+  stroke:var(--coral);
+  stroke-width:2.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:900;
+  stroke-dashoffset:900;
+  animation:draw 2.6s ease-out forwards .3s;
+}
+
+@keyframes draw{ to{ stroke-dashoffset:0; } }
+
+.vitals-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  margin-top:6px;
+}
+
+.vital{ color:white; text-align:left; }
+
+.vital .num{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:32px;
+  font-weight:600;
+  color:var(--gold);
+}
+
+.vital .label{
+  font-size:12.5px;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.7);
+  margin-top:4px;
+}
+
+/* ---------- SECTIONS ---------- */
+
+section.block{
+  max-width:1240px;
+  margin:0 auto;
+  padding:90px 48px 20px;
+}
+
+.section-head{ max-width:640px; margin-bottom:46px; }
+
+.section-head .eyebrow{
+  color:var(--pine);
+  border-color:rgba(31,92,78,.35);
+}
+
+.section-head h2{ font-size:34px; color:var(--pine-dark); margin-top:14px; }
+.section-head p{ font-size:15.5px; color:#3c534d; margin-top:12px; line-height:1.7; }
+
+/* Benefits */
+
+.benefit-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+}
+
+.benefit{
+  background:white;
+  border-radius:16px;
+  padding:28px 24px;
+  border:1px solid var(--line);
+  transition:.3s;
+}
+
+.benefit:hover{ transform:translateY(-6px); box-shadow:var(--card-shadow); }
+
+.benefit .icon{
+  width:48px; height:48px;
+  border-radius:12px;
+  background:var(--paper-dim);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--pine);
+  font-size:20px;
+  margin-bottom:18px;
+}
+
+.benefit h3{ font-size:17px; margin-bottom:8px; color:var(--pine-dark); }
+.benefit p{ font-size:14px; line-height:1.6; color:#3c534d; }
+
+/* Feedback / testimonials */
+
+.feedback-wrap{ position:relative; }
+
+.feedback-scroll{
+  display:flex;
+  gap:22px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding:6px 6px 26px;
+  scrollbar-width:none;
+}
+
+.feedback-scroll::-webkit-scrollbar{ display:none; }
+
+.testimonial{
+  min-width:340px;
+  scroll-snap-align:start;
+  background:white;
+  border-radius:18px;
+  padding:28px;
+  border:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.stars{ color:var(--gold); font-size:14px; letter-spacing:2px; }
+
+.testimonial p.quote{
+  font-size:15px;
+  line-height:1.7;
+  color:var(--ink);
+  flex-grow:1;
+}
+
+.person{ display:flex; align-items:center; gap:12px; }
+
+.avatar{
+  width:44px; height:44px;
+  border-radius:50%;
+  background:var(--pine);
+  color:white;
+  display:flex; align-items:center; justify-content:center;
+  font-family:"Fraunces",serif;
+  font-weight:600;
+  font-size:16px;
+}
+
+.person .name{ font-weight:600; font-size:14px; }
+.person .role{ font-size:12.5px; color:#5c716b; }
+
+.scroll-controls{
+  display:flex; gap:10px; justify-content:flex-end; margin-top:-6px;
+}
+
+.scroll-controls button{
+  width:38px; height:38px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:white;
+  color:var(--pine-dark);
+  cursor:pointer;
+  transition:.25s;
+}
+
+.scroll-controls button:hover{ background:var(--pine); color:white; }
+
+/* CTA strip */
+
+.cta-strip{
+  max-width:1240px;
+  margin:70px auto 0;
+  padding:0 48px 90px;
+}
+
+.cta-inner{
+  background:var(--pine);
+  border-radius:22px;
+  padding:46px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:white;
+  gap:30px;
+}
+
+.cta-inner h3{ font-size:24px; margin-bottom:8px; }
+.cta-inner p{ font-size:14.5px; color:rgba(255,255,255,.85); }
+
+.cta-btn{
+  background:var(--gold);
+  color:var(--pine-dark);
+  border:none;
+  padding:14px 28px;
+  border-radius:30px;
+  font-weight:700;
+  font-size:14.5px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:.25s;
+}
+
+.cta-btn:hover{ background:white; }
+
+footer{
+  text-align:center;
+  color:#3c534d;
+  padding:26px;
+  font-size:13px;
+  background:var(--paper-dim);
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width:980px){
+  .hero-inner{ flex-direction:column; }
+  .left, .right{ width:100%; }
+  .left h1{ font-size:36px; }
+  .vitals-grid{ grid-template-columns:repeat(2,1fr); }
+  .benefit-grid{ grid-template-columns:repeat(2,1fr); }
+  .cta-inner{ flex-direction:column; text-align:center; }
+}
+
+@media (max-width:600px){
+  header{ padding:16px 20px; }
+  nav.main-nav{ display:none; }
+  .hero{ padding:50px 20px 90px; }
+  section.block{ padding:60px 20px 10px; }
+  .vitals{ padding:0 20px; }
+  .benefit-grid{ grid-template-columns:1fr; }
+  .vitals-grid{ grid-template-columns:repeat(2,1fr); gap:14px; }
+  .vital .num{ font-size:24px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .vitals-line path{ animation:none; stroke-dashoffset:0; }
+  .benefit, .option{ transition:none; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo"><i class="fa-solid fa-heart-pulse"></i>CareLink</div>
+  <nav class="main-nav">
+    <a href="#operations">Operations</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#feedback">Feedback</a>
+    <a href="../dashboard/dashboard.html">Main Dashboard</a>
+  </nav>
+  <div class="header-right">
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="left">
+      <span class="eyebrow">Account Management Module</span>
+      <h1>Every account, <em>one calm dashboard.</em></h1>
+      <p>
+        Create, review, update, and retire CareLink accounts without leaving
+        this screen. Permissions stay in sync, JWT-protected actions are
+        logged automatically, and inactive accounts never slip through
+        the cracks.
+      </p>
+    </div>
+    <div class="right">
+      <div class="card" id="operations">
+        <h2><i class="fa-solid fa-users"></i> Account Operations</h2>
+        <div class="option" onclick="openCrud()">
+          <i class="fa-solid fa-user-plus"></i>
+          <div>
+            <h3>Account CRUD</h3>
+            <p>Create, read, update and delete accounts</p>
+          </div>
+        </div>
+        <div class="option" onclick="window.location.href='../dashboard/dashboard.html'">
+          <i class="fa-solid fa-house"></i>
+          <div>
+            <h3>Main Dashboard</h3>
+            <p>Return to the CareLink overview</p>
+          </div>
+        </div>
+        <div class="option">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div>
+            <h3>Secure Management</h3>
+            <p>JWT protected operations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="vitals">
+  <div class="vitals-card">
+    <svg class="vitals-line" viewBox="0 0 1200 60" preserveAspectRatio="none">
+      <path d="M0,30 L220,30 L250,10 L275,50 L305,5 L330,45 L360,30 L560,30 L590,12 L615,48 L645,8 L670,42 L700,30 L900,30 L930,15 L955,45 L985,10 L1010,40 L1040,30 L1200,30"></path>
+    </svg>
+    <div class="vitals-grid">
+      <div class="vital">
+        <div class="num" data-target="12480" data-suffix="+">0</div>
+        <div class="label">Accounts managed</div>
+      </div>
+      <div class="vital">
+        <div class="num" data-target="96" data-suffix="s">0</div>
+        <div class="label">Avg. account setup time</div>
+      </div>
+      <div class="vital">
+        <div class="num" data-target="99.95" data-suffix="%" data-decimals="2">0</div>
+        <div class="label">Platform uptime</div>
+      </div>
+      <div class="vital">
+        <div class="num" data-target="4.8" data-suffix="/5" data-decimals="1">0</div>
+        <div class="label">Average admin rating</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="block" id="benefits">
+  <div class="section-head">
+    <span class="eyebrow">Why teams keep this tab open</span>
+    <h2>Built for the people who keep CareLink running</h2>
+    <p>
+      Clinic admins and IT leads told us what slowed them down most:
+      scattered permissions, slow onboarding, and no clear audit trail.
+      Every feature here answers one of those complaints directly.
+    </p>
+  </div>
+  <div class="benefit-grid">
+    <div class="benefit">
+      <div class="icon"><i class="fa-solid fa-user-clock"></i></div>
+      <h3>Faster onboarding</h3>
+      <p>New nurses and front-desk staff get working logins in minutes, not the half-day it used to take with paper forms.</p>
+    </div>
+    <div class="benefit">
+      <div class="icon"><i class="fa-solid fa-lock"></i></div>
+      <h3>Role-based access</h3>
+      <p>Permissions map to real job roles, so a scheduling clerk never sees clinical notes, and nothing needs manual checking.</p>
+    </div>
+    <div class="benefit">
+      <div class="icon"><i class="fa-solid fa-file-shield"></i></div>
+      <h3>Full audit trail</h3>
+      <p>Every create, edit, and deactivation is timestamped and attributed, ready for the next compliance review.</p>
+    </div>
+    <div class="benefit">
+      <div class="icon"><i class="fa-solid fa-broom"></i></div>
+      <h3>Clean, current records</h3>
+      <p>Inactive accounts are flagged automatically, keeping the directory accurate instead of quietly growing stale.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="feedback">
+  <div class="section-head">
+    <span class="eyebrow">From the people who use it daily</span>
+    <h2>What CareLink admins are saying</h2>
+    <p>Feedback pulled from quarterly check-ins with clinic administrators, nurse managers, and IT staff across our partner sites.</p>
+  </div>
+
+  <div class="feedback-wrap">
+    <div class="feedback-scroll" id="feedbackScroll">
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Onboarding a new nurse used to eat my whole morning. Now I create the account, assign the role, and it's done before my coffee's cold.</p>
+        <div class="person">
+          <div class="avatar">PN</div>
+          <div>
+            <div class="name">Priya Nair</div>
+            <div class="role">Nurse Manager, Sunrise Family Clinic</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="quote">The audit log alone justified the switch. When compliance asks who changed what and when, I have the answer in one search, not a week of digging.</p>
+        <div class="person">
+          <div class="avatar">RM</div>
+          <div>
+            <div class="name">Ravi Menon</div>
+            <div class="role">IT Systems Lead, Apollo Wellness Group</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★☆</div>
+        <p class="quote">Permissions finally match how our clinic actually works. Front-desk staff can't wander into clinical notes anymore, and I don't have to police it manually.</p>
+        <div class="person">
+          <div class="avatar">SD</div>
+          <div>
+            <div class="name">Sara D'Souza</div>
+            <div class="role">Clinic Administrator, Meridian Health Center</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Deactivating an account used to mean it lingered in three different spreadsheets. Now it's gone from everywhere the moment I click once.</p>
+        <div class="person">
+          <div class="avatar">AK</div>
+          <div>
+            <div class="name">Arjun Kulkarni</div>
+            <div class="role">Operations Manager, CareFirst Diagnostics</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="quote">I manage accounts across four branches from this one screen. That alone has saved me hours every single week.</p>
+        <div class="person">
+          <div class="avatar">TF</div>
+          <div>
+            <div class="name">Tara Fernandes</div>
+            <div class="role">Regional Admin Lead, CareLink Partner Network</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="scroll-controls">
+      <button onclick="scrollFeedback(-1)" aria-label="Previous feedback"><i class="fa-solid fa-chevron-left"></i></button>
+      <button onclick="scrollFeedback(1)" aria-label="Next feedback"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<div class="cta-strip">
+  <div class="cta-inner">
+    <div>
+      <h3>Ready to manage the next account?</h3>
+      <p>Jump straight into create, update, or deactivate — every action is logged automatically.</p>
+    </div>
+    <button class="cta-btn" onclick="openCrud()">Open Account CRUD</button>
+  </div>
+</div>
+
+<footer>
+  © 2026 CareLink Healthcare Management System
+</footer>
+
+<script>
+
+function openCrud(){
+  window.location.href = "account.html";
+}
+
+function logout(){
+  localStorage.clear();
+  window.location.href = "../login.html";
+}
+
+function scrollFeedback(direction){
+  const el = document.getElementById('feedbackScroll');
+  el.scrollBy({ left: direction * 360, behavior: 'smooth' });
+}
+
+/* Count-up animation for the vitals strip, triggered once when visible */
+function animateVitals(){
+  document.querySelectorAll('.vital .num').forEach(el=>{
+    const target = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimals || "0", 10);
+    const suffix = el.dataset.suffix || "";
+    const duration = 1400;
+    const start = performance.now();
+
+    function tick(now){
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = target * eased;
+      el.textContent = value.toFixed(decimals) + suffix;
+      if(progress < 1){ requestAnimationFrame(tick); }
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+const vitalsSection = document.querySelector('.vitals-card');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      animateVitals();
+      observer.disconnect();
+    }
+  });
+}, { threshold: .4 });
+
+observer.observe(vitalsSection);
+
+</script>
+
+</body>
+</html>

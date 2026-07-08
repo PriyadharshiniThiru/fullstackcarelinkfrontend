@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prescription Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --bg:#F6F7FB;
+    --surface:#FFFFFF;
+    --ink:#242B3D;
+    --ink-soft:#5D6479;
+    --deep:#2C3E63;
+    --mid:#5470A6;
+    --soft:#E8ECF7;
+    --amber:#C98A3D;
+    --amber-soft:#F7ECDC;
+    --danger:#C85952;
+    --danger-soft:#FBE7E5;
+    --line:#E1E5F2;
+    --radius:16px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    color:var(--deep);
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:var(--deep);
+    color:white;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand-mark{
+    width:38px;
+    height:38px;
+    border-radius:10px;
+    background:var(--mid);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    font-family:'Fraunces',serif;
+    color:white;
+    font-weight:700;
+    font-size:18px;
+}
+
+.brand h2{
+    color:white;
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:.2px;
+}
+
+.brand span{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    color:var(--soft);
+    letter-spacing:.6px;
+    text-transform:uppercase;
+    opacity:.85;
+}
+
+.header-buttons{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.dashboard-btn,.logout{
+    border:1px solid rgba(255,255,255,.35);
+    background:transparent;
+    color:white;
+    padding:10px 20px;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:14px;
+    font-family:'Inter',sans-serif;
+    transition:.25s;
+}
+
+.dashboard-btn:hover{
+    background:rgba(255,255,255,.12);
+}
+
+.logout{
+    background:white;
+    color:var(--deep);
+    border-color:white;
+}
+
+.logout:hover{
+    background:var(--soft);
+}
+
+/* ================= CONTAINER ================= */
+
+.container{
+    width:92%;
+    max-width:1180px;
+    margin:40px auto 70px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:28px;
+    margin-bottom:34px;
+    align-items:stretch;
+}
+
+.hero-intro{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.eyebrow{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+    color:var(--mid);
+    margin-bottom:10px;
+}
+
+.hero-intro h1{
+    font-size:36px;
+    font-weight:600;
+    line-height:1.15;
+    margin-bottom:14px;
+}
+
+.hero-intro p{
+    color:var(--ink-soft);
+    font-size:15.5px;
+    line-height:1.6;
+    max-width:46ch;
+}
+
+/* Rx pad, signature element */
+
+.rx-pad{
+    background:var(--surface);
+    border-radius:var(--radius);
+    box-shadow:0 10px 30px rgba(44,62,99,.1);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+}
+
+.rx-pad::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:5px;
+    background:repeating-linear-gradient(90deg, var(--amber) 0 10px, var(--soft) 10px 20px);
+}
+
+.rx-top{
+    padding:22px 24px 14px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.rx-symbol{
+    width:46px;
+    height:46px;
+    border-radius:12px;
+    background:var(--amber-soft);
+    color:var(--amber);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Fraunces',serif;
+    font-size:26px;
+    font-weight:700;
+    flex-shrink:0;
+}
+
+.rx-top .label{
+    font-size:11px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:3px;
+}
+
+.rx-top .med{
+    font-family:'Fraunces',serif;
+    font-size:19px;
+    font-weight:600;
+}
+
+.rx-perf{
+    position:relative;
+    height:1px;
+    background:repeating-linear-gradient(to right, var(--line) 0 6px, transparent 6px 12px);
+}
+
+.rx-perf::before,.rx-perf::after{
+    content:"";
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:var(--bg);
+    border-radius:50%;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+.rx-perf::before{ left:-10px; }
+.rx-perf::after{ right:-10px; }
+
+.rx-body{
+    padding:18px 24px 22px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.rx-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+}
+
+.rx-row .k{
+    color:var(--ink-soft);
+}
+
+.rx-row .v{
+    font-weight:600;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    text-align:right;
+    max-width:60%;
+}
+
+.status-pill{
+    align-self:flex-start;
+    font-size:11.5px;
+    font-weight:700;
+    padding:5px 12px;
+    border-radius:20px;
+}
+
+.status-pill.dispensed{
+    background:var(--soft);
+    color:var(--deep);
+}
+
+.status-pill.pending{
+    background:var(--amber-soft);
+    color:#8A5A20;
+}
+
+.rx-empty{
+    color:var(--ink-soft);
+    font-size:14px;
+    line-height:1.6;
+    padding:0 24px 22px;
+}
+
+/* stat pills */
+
+.stat-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    margin-bottom:44px;
+}
+
+.stat{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 20px;
+}
+
+.stat .num{
+    font-family:'Fraunces',serif;
+    font-size:30px;
+    font-weight:600;
+    color:var(--deep);
+}
+
+.stat .lbl{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:2px;
+}
+
+/* ================= ROSTER ================= */
+
+.section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.section-head h3{
+    font-size:22px;
+    font-weight:600;
+}
+
+.section-head p{
+    color:var(--ink-soft);
+    font-size:14px;
+}
+
+.roster-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:16px;
+    margin-bottom:50px;
+}
+
+.pres-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.pres-card .pc-top{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.pres-card .pc-icon{
+    width:40px;
+    height:40px;
+    border-radius:10px;
+    background:var(--amber-soft);
+    color:var(--amber);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:18px;
+    flex-shrink:0;
+}
+
+.pres-card .pc-med{
+    font-weight:600;
+    font-size:14.5px;
+    line-height:1.25;
+}
+
+.pres-card .pc-id{
+    font-size:11px;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;
+}
+
+.pres-card .pc-diag{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.4;
+}
+
+.pres-card .pc-foot{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-top:1px dashed var(--line);
+    padding-top:10px;
+    margin-top:2px;
+}
+
+.pres-card .pc-appt{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;
+}
+
+.roster-empty{
+    color:var(--ink-soft);
+    font-size:14px;
+    padding:20px 4px;
+    grid-column:1/-1;
+}
+
+/* ================= ACTIONS ================= */
+
+.action-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-bottom:10px;
+}
+
+.action-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    transition:.25s;
+}
+
+.action-card:hover{
+    box-shadow:0 10px 24px rgba(44,62,99,.08);
+    transform:translateY(-2px);
+    border-color:var(--mid);
+}
+
+.action-card .icon{
+    width:42px;
+    height:42px;
+    border-radius:10px;
+    background:var(--soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.action-card.danger .icon{
+    background:var(--danger-soft);
+}
+
+.action-card .icon svg{
+    width:20px;
+    height:20px;
+    stroke:var(--deep);
+}
+
+.action-card.danger .icon svg{
+    stroke:var(--danger);
+}
+
+.action-card h4{
+    font-size:17px;
+    font-weight:600;
+}
+
+.action-card p{
+    color:var(--ink-soft);
+    font-size:13.5px;
+    line-height:1.5;
+    flex:1;
+}
+
+.action-card button{
+    align-self:flex-start;
+    background:var(--deep);
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:13.5px;
+    font-family:'Inter',sans-serif;
+    transition:.25s;
+}
+
+.action-card button:hover{
+    background:var(--mid);
+}
+
+.action-card.danger button{
+    background:var(--danger);
+}
+
+.action-card.danger button:hover{
+    background:#a94842;
+}
+
+/* ================= PANEL ================= */
+
+.panel{
+    display:none;
+    background:var(--surface);
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    padding:30px;
+    margin-top:30px;
+    animation:fade .35s ease;
+}
+
+.panel.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+.panel-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:22px;
+}
+
+.panel-head h3{
+    font-size:20px;
+}
+
+.close-panel{
+    background:var(--soft);
+    border:none;
+    color:var(--deep);
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:15px;
+    line-height:1;
+}
+
+.close-panel:hover{
+    background:var(--line);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:7px;
+    font-weight:600;
+    font-size:13px;
+    color:var(--ink-soft);
+}
+
+.form-group input[type="text"]{
+    width:100%;
+    padding:11px 13px;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    font-size:14.5px;
+    font-family:'Inter',sans-serif;
+    transition:.2s;
+    background:var(--bg);
+}
+
+.form-group input:focus{
+    outline:none;
+    border-color:var(--mid);
+    background:white;
+}
+
+.checkbox-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:11px 2px;
+}
+
+.checkbox-row input{
+    width:18px;
+    height:18px;
+    accent-color:var(--deep);
+}
+
+.submit-btn{
+    padding:12px 24px;
+    background:var(--deep);
+    color:white;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:14.5px;
+}
+
+.submit-btn:hover{
+    background:var(--mid);
+}
+
+.submit-btn.danger{
+    background:var(--danger);
+}
+
+.submit-btn.danger:hover{
+    background:#a94842;
+}
+
+.response{
+    margin-top:20px;
+    background:var(--soft);
+    border-left:4px solid var(--mid);
+    padding:16px 18px;
+    border-radius:10px;
+    display:none;
+    overflow:auto;
+}
+
+.response h3{
+    font-size:15px;
+    margin-bottom:8px;
+}
+
+pre{
+    white-space:pre-wrap;
+    word-break:break-word;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:4px;
+}
+
+table th{
+    background:var(--deep);
+    color:white;
+    padding:12px;
+    font-size:13px;
+    text-align:left;
+}
+
+table td{
+    padding:10px 12px;
+    border:1px solid var(--line);
+    font-size:13.5px;
+}
+
+table tr:nth-child(even){
+    background:var(--soft);
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+
+.hero{
+    grid-template-columns:1fr;
+}
+
+.stat-row{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.action-grid{
+    grid-template-columns:1fr;
+}
+
+.form-grid{
+    grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:600px){
+
+header{
+    flex-direction:column;
+    gap:12px;
+    padding:18px;
+}
+
+.hero-intro h1{
+    font-size:27px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="brand">
+    <div class="brand-mark">℞</div>
+    <div>
+        <h2>Prescription Dashboard</h2>
+        <span>Medication records</span>
+    </div>
+</div>
+
+<div class="header-buttons">
+    <button class="dashboard-btn" onclick="goDashboard()">← Dashboard</button>
+    <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+</header>
+
+<div class="container">
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-intro">
+            <div class="eyebrow">Medication records</div>
+            <h1>Every prescription, tracked to the dose.</h1>
+            <p>Write a new prescription, mark medication as dispensed, and pull up any record in seconds.</p>
+        </div>
+
+        <div class="rx-pad">
+            <div class="rx-top">
+                <div class="rx-symbol">℞</div>
+                <div>
+                    <div class="label">Most recent</div>
+                    <div class="med" id="rxMed">Loading…</div>
+                </div>
+            </div>
+            <div class="rx-perf"></div>
+            <div class="rx-body" id="rxBody">
+                <div class="rx-empty">Fetching the latest prescription…</div>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="stat-row">
+        <div class="stat"><div class="num" id="statTotal">—</div><div class="lbl">Total prescriptions</div></div>
+        <div class="stat"><div class="num" id="statDispensed">—</div><div class="lbl">Dispensed</div></div>
+        <div class="stat"><div class="num" id="statPending">—</div><div class="lbl">Pending</div></div>
+        <div class="stat"><div class="num" id="statMeds">—</div><div class="lbl">Unique medications</div></div>
+    </div>
+
+    <!-- ================= ROSTER ================= -->
+
+    <div class="section-head">
+        <h3>Prescription log</h3>
+        <p>Everyone currently on file</p>
+    </div>
+
+    <div class="roster-grid" id="rosterGrid">
+        <div class="roster-empty">Loading prescriptions…</div>
+    </div>
+
+    <!-- ================= ACTIONS ================= -->
+
+    <div class="section-head">
+        <h3>Manage prescriptions</h3>
+        <p>Pick one action to get started</p>
+    </div>
+
+    <div class="action-grid">
+
+        <div class="action-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+            <h4>Add prescription</h4>
+            <p>Write a new prescription with diagnosis and medication.</p>
+            <button onclick="openPanel('addPanel')">Add prescription</button>
+        </div>
+
+        <div class="action-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+            <h4>View all</h4>
+            <p>Load every prescription currently on record.</p>
+            <button onclick="openPanel('allPanel')">Get all</button>
+        </div>
+
+        <div class="action-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+            <h4>Find by ID</h4>
+            <p>Jump straight to one prescription using its record ID.</p>
+            <button onclick="openPanel('getPanel')">Get by ID</button>
+        </div>
+
+        <div class="action-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div>
+            <h4>Update prescription</h4>
+            <p>Replace the full details of an existing prescription.</p>
+            <button onclick="openPanel('updatePanel')">Update</button>
+        </div>
+
+        <div class="action-card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h4>Patch dispensed</h4>
+            <p>Quickly flip whether a prescription has been dispensed.</p>
+            <button onclick="openPanel('patchPanel')">Patch</button>
+        </div>
+
+        <div class="action-card danger">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0l-1 14a2 2 0 01-2 2H7a2 2 0 01-2-2L4 6"/></svg></div>
+            <h4>Delete prescription</h4>
+            <p>Permanently remove a prescription from the record.</p>
+            <button onclick="openPanel('deletePanel')">Delete</button>
+        </div>
+
+    </div>
+
+    <!-- ================= PANELS ================= -->
+
+    <div class="panel" id="addPanel">
+        <div class="panel-head"><h3>Add prescription</h3><button class="close-panel" onclick="closePanel('addPanel')">✕</button></div>
+        <div class="form-grid">
+            <div class="form-group"><label>Appointment ID / name</label><input type="text" id="appointment"></div>
+            <div class="form-group"><label>Diagnosis</label><input type="text" id="diagnosis"></div>
+            <div class="form-group"><label>Medication</label><input type="text" id="medication"></div>
+        </div>
+        <div class="checkbox-row"><input type="checkbox" id="dispensed"><label for="dispensed">Dispensed</label></div>
+        <button class="submit-btn" onclick="add()">Save</button>
+        <div class="response" id="addRes"></div>
+    </div>
+
+    <div class="panel" id="allPanel">
+        <div class="panel-head"><h3>All prescriptions</h3><button class="close-panel" onclick="closePanel('allPanel')">✕</button></div>
+        <button class="submit-btn" onclick="getAll()">Load</button>
+        <div class="response" id="allRes"></div>
+    </div>
+
+    <div class="panel" id="getPanel">
+        <div class="panel-head"><h3>Get by ID</h3><button class="close-panel" onclick="closePanel('getPanel')">✕</button></div>
+        <div class="form-group" style="margin-bottom:16px;"><label>Prescription ID</label><input type="text" id="pid"></div>
+        <button class="submit-btn" onclick="getById()">Search</button>
+        <div class="response" id="getRes"></div>
+    </div>
+
+    <div class="panel" id="updatePanel">
+        <div class="panel-head"><h3>Update prescription</h3><button class="close-panel" onclick="closePanel('updatePanel')">✕</button></div>
+        <div class="form-grid">
+            <div class="form-group"><label>ID</label><input type="text" id="uid"></div>
+            <div class="form-group"><label>Appointment</label><input type="text" id="uappointment"></div>
+            <div class="form-group"><label>Diagnosis</label><input type="text" id="udiagnosis"></div>
+            <div class="form-group"><label>Medication</label><input type="text" id="umedication"></div>
+        </div>
+        <div class="checkbox-row"><input type="checkbox" id="udispensed"><label for="udispensed">Dispensed</label></div>
+        <button class="submit-btn" onclick="update()">Update</button>
+        <div class="response" id="updateRes"></div>
+    </div>
+
+    <div class="panel" id="patchPanel">
+        <div class="panel-head"><h3>Patch (dispensed only)</h3><button class="close-panel" onclick="closePanel('patchPanel')">✕</button></div>
+        <div class="form-group" style="margin-bottom:6px;"><label>ID</label><input type="text" id="patchId"></div>
+        <div class="checkbox-row"><input type="checkbox" id="pdispensed"><label for="pdispensed">Dispensed</label></div>
+        <button class="submit-btn" onclick="patch()">Patch</button>
+        <div class="response" id="patchRes"></div>
+    </div>
+
+    <div class="panel" id="deletePanel">
+        <div class="panel-head"><h3>Delete prescription</h3><button class="close-panel" onclick="closePanel('deletePanel')">✕</button></div>
+        <div class="form-group" style="margin-bottom:16px;"><label>ID</label><input type="text" id="did"></div>
+        <button class="submit-btn danger" onclick="del()">Delete</button>
+        <div class="response" id="delRes"></div>
+    </div>
+
+</div>
+
+<script>
+
+const API="https://fullstackcarelinkbackend.onrender.com/pres";
+const token=localStorage.getItem("jwt_token");
+
+if(!token){
+  alert("Login required");
+  window.location.href="login.html";
+}
+
+/* PANEL SWITCH */
+
+function openPanel(id){
+
+    document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+
+    const target=document.getElementById(id);
+    target.classList.add("active");
+    target.scrollIntoView({behavior:"smooth",block:"start"});
+
+}
+
+function closePanel(id){
+    document.getElementById(id).classList.remove("active");
+}
+
+/* RESPONSE */
+
+function showRes(id,data){
+  const box=document.getElementById(id);
+  box.style.display="block";
+  box.innerHTML=typeof data==="string"
+    ? data
+    : "<pre>"+JSON.stringify(data,null,2)+"</pre>";
+}
+
+/* HEADERS */
+
+function headers(){
+  return {
+    "Content-Type":"application/json",
+    "Authorization":"Bearer "+token
+  };
+}
+
+function goDashboard(){
+    window.location.href="../dashboard/dashboard.html";
+}
+
+/* LOGOUT */
+
+function logout(){
+  localStorage.clear();
+  window.location.href="login.html";
+}
+
+/* =======================
+   OVERVIEW / ROSTER DATA
+======================= */
+
+async function loadOverview(){
+
+    try{
+
+        const res=await fetch(API+"/getpre",{headers:headers()});
+        const data=await res.json();
+
+        if(!Array.isArray(data) || data.length===0){
+
+            document.getElementById("rxMed").textContent="No prescriptions yet";
+            document.getElementById("rxBody").innerHTML="<div class='rx-empty'>Add a prescription to see it here.</div>";
+            document.getElementById("rosterGrid").innerHTML="<div class='roster-empty'>No prescriptions on file yet.</div>";
+            document.getElementById("statTotal").textContent="0";
+            document.getElementById("statDispensed").textContent="0";
+            document.getElementById("statPending").textContent="0";
+            document.getElementById("statMeds").textContent="0";
+            return;
+
+        }
+
+        let dispensedCount=0;
+        const meds=new Set();
+
+        data.forEach(p=>{
+            if(p.dispensed) dispensedCount++;
+            if(p.medication) meds.add(p.medication.trim().toLowerCase());
+        });
+
+        document.getElementById("statTotal").textContent=data.length;
+        document.getElementById("statDispensed").textContent=dispensedCount;
+        document.getElementById("statPending").textContent=data.length-dispensedCount;
+        document.getElementById("statMeds").textContent=meds.size;
+
+        /* Rx pad - most recent prescription (last in list) */
+
+        const recent=data[data.length-1];
+
+        document.getElementById("rxMed").textContent=recent.medication||"Unnamed medication";
+
+        document.getElementById("rxBody").innerHTML=
+            "<div class='rx-row'><span class='k'>Diagnosis</span><span class='v'>"+(recent.diagonis||"—")+"</span></div>"+
+            "<div class='rx-row'><span class='k'>Appointment</span><span class='v'>"+(recent.appointment||"—")+"</span></div>"+
+            "<div class='rx-row'><span class='k'>Prescription ID</span><span class='v'>#"+recent.id+"</span></div>"+
+            "<span class='status-pill "+(recent.dispensed?"dispensed":"pending")+"'>"+(recent.dispensed?"Dispensed":"Pending")+"</span>";
+
+        /* roster grid */
+
+        let html="";
+
+        data.forEach(p=>{
+
+            html+="<div class='pres-card'>"+
+                "<div class='pc-top'>"+
+                    "<div class='pc-icon'>℞</div>"+
+                    "<div>"+
+                        "<div class='pc-med'>"+(p.medication||"Unnamed")+"</div>"+
+                        "<div class='pc-id'>ID "+p.id+"</div>"+
+                    "</div>"+
+                "</div>"+
+                "<div class='pc-diag'>"+(p.diagonis||"No diagnosis on file")+"</div>"+
+                "<div class='pc-foot'>"+
+                    "<span class='pc-appt'>Appt "+(p.appointment||"—")+"</span>"+
+                    "<span class='status-pill "+(p.dispensed?"dispensed":"pending")+"'>"+(p.dispensed?"Dispensed":"Pending")+"</span>"+
+                "</div>"+
+            "</div>";
+
+        });
+
+        document.getElementById("rosterGrid").innerHTML=html;
+
+    }catch(e){
+
+        document.getElementById("rxMed").textContent="Unavailable";
+        document.getElementById("rxBody").innerHTML="<div class='rx-empty'>Couldn't reach the server.</div>";
+        document.getElementById("rosterGrid").innerHTML="<div class='roster-empty'>Couldn't reach the server.</div>";
+
+    }
+
+}
+
+loadOverview();
+
+/* ADD */
+
+async function add(){
+
+  const body={
+    appointment:document.getElementById("appointment").value,
+    diagonis:document.getElementById("diagnosis").value, // backend typo
+    medication:document.getElementById("medication").value,
+    dispensed:document.getElementById("dispensed").checked
+  };
+
+  const res=await fetch(API+"/postpre",{
+    method:"POST",
+    headers:headers(),
+    body:JSON.stringify(body)
+  });
+
+  showRes("addRes",await res.json());
+  loadOverview();
+
+}
+
+/* GET ALL */
+
+async function getAll(){
+  const res=await fetch(API+"/getpre",{headers:headers()});
+  showRes("allRes",await res.json());
+}
+
+/* GET BY ID */
+
+async function getById(){
+  const id=document.getElementById("pid").value;
+  const res=await fetch(API+"/getpre/"+id,{headers:headers()});
+  showRes("getRes",await res.json());
+}
+
+/* UPDATE */
+
+async function update(){
+
+  const id=document.getElementById("uid").value;
+
+  const body={
+    appointment:document.getElementById("uappointment").value,
+    diagonis:document.getElementById("udiagnosis").value,
+    medication:document.getElementById("umedication").value,
+    dispensed:document.getElementById("udispensed").checked
+  };
+
+  const res=await fetch(API+"/update/"+id,{
+    method:"PUT",
+    headers:headers(),
+    body:JSON.stringify(body)
+  });
+
+  showRes("updateRes",await res.json());
+  loadOverview();
+
+}
+
+/* PATCH */
+
+async function patch(){
+
+  const id=document.getElementById("patchId").value;
+
+  const body={
+    dispensed:document.getElementById("pdispensed").checked
+  };
+
+  const res=await fetch(API+"/patch/"+id,{
+    method:"PATCH",
+    headers:headers(),
+    body:JSON.stringify(body)
+  });
+
+  showRes("patchRes",await res.json());
+  loadOverview();
+
+}
+
+/* DELETE */
+
+async function del(){
+
+  const id=document.getElementById("did").value;
+
+  const res=await fetch(API+"/delete/"+id,{
+    method:"DELETE",
+    headers:headers()
+  });
+
+  showRes("delRes",await res.text());
+  loadOverview();
+
+}
+
+</script>
+
+</body>
+</html>
